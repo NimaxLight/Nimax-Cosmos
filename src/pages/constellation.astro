@@ -1,0 +1,102 @@
+---
+import Layout from "../Layout.astro";
+import Icon from "../Icon.astro";
+import { catalog, url } from "../data";
+import { types, graph } from "../model";
+const items = await catalog();
+const { nodes, edges } = graph(items);
+---
+
+<Layout title="Созвездие">
+  <div class="heading">
+    <h1>Созвездие</h1>
+    <a href={url("works/")}>
+      Список материалов <Icon name="arrow" />
+    </a>
+  </div>
+  <div class="heading">
+    <select id="kind" aria-label="Тип материала">
+      <option value="">Все типы</option>
+      {Object.entries(types)
+        .filter(([k]) => items.some((i) => i.data.type === k))
+        .map(([k, t]) => (
+          <option value={k}>{t}</option>
+        ))}
+    </select>
+    <div class="row">
+      <button id="minus" aria-label="Отдалить">
+        −
+      </button>
+      <button id="plus" aria-label="Приблизить">
+        +
+      </button>
+      <button id="reset" aria-label="Вернуть исходный вид">
+        <Icon name="reset" />
+      </button>
+    </div>
+  </div>
+  <div class="atlas">
+    <svg
+      id="map"
+      viewBox="0 0 1000 550"
+      tabindex="0"
+      aria-label="Карта материалов. Стрелки перемещают карту, плюс и минус меняют масштаб."
+    >
+      <g id="space">
+        {edges.map(({ from, to }) => (
+          <line
+            data-from={from.id}
+            data-to={to.id}
+            x1={from.x}
+            y1={from.y}
+            x2={to.x}
+            y2={to.y}
+          />
+        ))}
+        {nodes.map(({ id, x, y }, i) => (
+          <g
+            class="star"
+            tabindex="0"
+            role="button"
+            aria-label={items[i].data.title}
+            data-id={id}
+            data-x={x}
+            data-y={y}
+            data-kind={items[i].data.type}
+            transform={"translate(" + x + " " + y + ")"}
+          >
+            <circle r="33" fill="transparent" />
+            <circle class="halo" r="22" />
+            <circle class="core" r={items[i].data.featured ? 10 : 6} />
+            <path
+              d="M0 -27 Q1 -1 22 0 Q1 1 0 27 Q-1 1 -22 0 Q-1 -1 0 -27"
+              fill="currentColor"
+            />
+            <text y="49" text-anchor="middle">
+              {items[i].data.title}
+            </text>
+          </g>
+        ))}
+      </g>
+    </svg>
+    <aside class="panel" aria-live="polite">
+      {items.map(({ id, data: d }, i) => (
+        <div id={"info-" + id} hidden={i !== 0}>
+          <div class="eyebrow">{types[d.type]}</div>
+          <h2>{d.title}</h2>
+          <p>{d.summary}</p>
+          <a class="btn primary" href={url("works/" + id + "/")}>
+            Открыть <Icon name="arrow" />
+          </a>
+          {d.demo && <p class="note">Предварительная запись</p>}
+        </div>
+      ))}
+      {!items.length && "Нет материалов"}
+    </aside>
+  </div>
+  <p class="note">
+    Выберите звезду для просмотра. Перетаскивайте карту или используйте стрелки.
+    Масштаб меняется колесом и кнопками + / −.
+  </p>
+</Layout>
+<script src="../map.ts"></script>

@@ -1,0 +1,70 @@
+---
+import Layout from "../../Layout.astro";
+import Card from "../../Card.astro";
+import { catalog, url } from "../../data";
+import { types, statuses, categories, relations } from "../../model";
+import { render } from "astro:content";
+export async function getStaticPaths() {
+  const items = await catalog();
+  return items.map((item) => ({
+    params: { slug: item.id },
+    props: {
+      item,
+      related: items.filter(
+        (other) =>
+          item.data.related.some((r) => r.id === other.id) ||
+          other.data.related.some((r) => r.id === item.id),
+      ),
+    },
+  }));
+}
+const { item, related } = Astro.props;
+const { Content } = await render(item);
+const d = item.data;
+---
+
+<Layout title={d.title} description={d.summary}>
+  <article class="reader">
+    <a href={url("works/")}>← Все материалы</a>
+    <h1>{d.title}</h1>
+    <div class="row">
+      <strong>{types[d.type]}</strong>
+      {d.status && <span>{statuses[d.status]}</span>}
+      {d.categories.map((c) => (
+        <span class="chip">{categories[c]}</span>
+      ))}
+      {d.tags.map((t) => (
+        <small>#{t}</small>
+      ))}
+    </div>
+    <p class="lead">{d.summary}</p>
+    {d.cover && <img class="cover" src={url(d.cover)} alt="" />}
+    {d.demo && (
+      <p class="note">Предварительная запись. Описание и связи уточняются.</p>
+    )}
+    <Content />
+    {d.links.map((l) => (
+      <p>
+        <a href={l.url}>{l.title} ↗</a>
+      </p>
+    ))}
+  </article>
+  {related.length > 0 && (
+    <section>
+      <div class="heading">
+        <h2>Связанные материалы</h2>
+      </div>
+      <div class="cards">
+        {related.map((other) => (
+          <Card item={other}>
+            {d.related
+              .filter((r) => r.id === other.id && r.type !== "related")
+              .map((r) => (
+                <small>{relations[r.type]}</small>
+              ))}
+          </Card>
+        ))}
+      </div>
+    </section>
+  )}
+</Layout>

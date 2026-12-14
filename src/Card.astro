@@ -1,0 +1,58 @@
+---
+import type { Work } from "./model";
+import { types, statuses } from "./model";
+import Icon from "./Icon.astro";
+import { url } from "./data";
+interface Props {
+  item: Work;
+}
+const {
+  item: { id, data: d },
+} = Astro.props;
+const seed = Array.from(id).reduce(
+  (a, c) => (a * 31 + c.charCodeAt(0)) >>> 0,
+  0,
+);
+---
+
+<a
+  class="card"
+  href={url("works/" + id + "/")}
+  data-search={[d.title, d.summary, ...d.tags].join(" ").toLowerCase()}
+  data-type={d.type}
+  data-categories={d.categories.join(" ")}
+  data-status={d.status}
+>
+  <div class="art">
+    {d.cover ? (
+      <img src={url(d.cover)} alt="" />
+    ) : (
+      <svg
+        class="orbit"
+        style={`filter:hue-rotate(${(seed % 155) - 75}deg)`}
+        viewBox="-320 -150 640 300"
+        fill="none"
+        stroke="#dac6ff"
+        aria-hidden="true"
+      >
+        {Array.from({ length: 32 }, (_, i) => (
+          <ellipse
+            rx={110 + (seed % 65)}
+            ry={30 + (seed % 70)}
+            transform={`rotate(${(seed % 180) + i * ((seed % 9) + 1.6)}) translate(${Math.round(Math.cos(i * 0.2) * (seed % 80))} 0)`}
+          />
+        ))}
+      </svg>
+    )}
+    <span>{types[d.type]}</span>
+  </div>
+  <div class="copy">
+    <h3>
+      {d.title}
+      <Icon name="up" />
+    </h3>
+    <p>{d.summary}</p>
+    <slot />
+    {d.status && <small>{statuses[d.status]}</small>}
+  </div>
+</a>

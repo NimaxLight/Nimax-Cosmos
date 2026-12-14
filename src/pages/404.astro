@@ -1,0 +1,23 @@
+---
+import Layout from "../Layout.astro";
+import { url } from "../data";
+---
+
+<Layout title="404">
+  <section class="hero">
+    <div class="planet"></div>
+    <div class="intro">
+      <div class="eyebrow">Ошибка 404</div>
+      <h1>Страница не найдена</h1>
+      <p>Возможно, адрес изменился.</p>
+      <div class="row">
+        <a class="btn primary" href={url()}>
+          На главную
+        </a>
+        <a class="btn" href={url("works/")}>
+          Материалы
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

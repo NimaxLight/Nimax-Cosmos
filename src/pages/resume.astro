@@ -1,0 +1,43 @@
+---
+import Layout from "../Layout.astro";
+import { author as a } from "../profile";
+import { url, catalog } from "../data";
+---
+
+<Layout title="Резюме">
+  <article class="reader">
+    <div class="eyebrow">Резюме · {a.english}</div>
+    <h1>
+      {a.name} · {a.alias}
+    </h1>
+    <p class="lead">{a.focus}</p>
+    {a.pdf && (
+      <a download href={url(a.pdf)}>
+        Скачать PDF
+      </a>
+    )}
+    <h2>Проекты и исследования</h2>
+    {(await catalog())
+      .filter((w) =>
+        w.data.categories.some((c) =>
+          ["software", "architecture", "infra"].includes(c),
+        ),
+      )
+      .map((w) => (
+        <p>
+          <a href={url("works/" + w.id + "/")}>{w.data.title}</a> —{" "}
+          {w.data.summary}
+        </p>
+      ))}
+    <h2>Профессиональный опыт</h2>
+    <p>{a.experience || "Сведения пока не добавлены."}</p>
+    <h2>Образование</h2>
+    <p>{a.education || "Сведения пока не добавлены."}</p>
+    <h2>Контакты</h2>
+    {a.contacts.length ? (
+      a.contacts.map((l) => <a href={l.url}>{l.title}</a>)
+    ) : (
+      <p>Публичные контакты пока не указаны.</p>
+    )}
+  </article>
+</Layout>

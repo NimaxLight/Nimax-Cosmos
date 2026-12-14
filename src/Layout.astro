@@ -1,0 +1,109 @@
+---
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/unbounded";
+import "./style.css";
+import Icon from "./Icon.astro";
+import { url } from "./data";
+import { author } from "./profile";
+const { title, description = author.intro } = Astro.props;
+const nav = [
+  ["", "Главная"],
+  ["works/", "Материалы"],
+  ["constellation/", "Созвездие"],
+  ["about/", "Обо мне"],
+  ["resume/", "Резюме"],
+];
+const path = Astro.url.pathname.slice(url().length);
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — Nimax Cosmos</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={url("favicon.svg")} />
+    {title === "404" ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    )}
+    <script is:inline>
+      const root = document.documentElement,
+        system = matchMedia("(prefers-color-scheme: light)");
+      let choice;
+      try {
+        choice = localStorage.getItem("theme");
+      } catch {}
+      function theme() {
+        root.dataset.theme = choice || (system.matches ? "light" : "dark");
+      }
+      theme();
+      system.onchange = theme;
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelector("#theme").onclick = () => {
+          choice = root.dataset.theme === "dark" ? "light" : "dark";
+          theme();
+          try {
+            localStorage.setItem("theme", choice);
+          } catch {}
+        };
+        const btn = document.querySelector("#menu");
+        btn.onclick = () =>
+          btn.setAttribute(
+            "aria-expanded",
+            String(btn.getAttribute("aria-expanded") !== "true"),
+          );
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") btn.setAttribute("aria-expanded", "false");
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      К содержанию
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href={url()}>
+          <img width="42" height="42" src={url("favicon.svg")} alt="" />
+          Nimax Cosmos
+        </a>
+        <button
+          id="menu"
+          aria-label="Меню"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <Icon name="menu" />
+        </button>
+        <nav id="nav">
+          {nav.map(([key, label]) => (
+            <a
+              href={url(key)}
+              aria-current={
+                (key ? path.startsWith(key) : !path) ? "page" : undefined
+              }
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <button id="theme" aria-label="Сменить тему">
+          <Icon name="sun" />
+          <Icon name="moon" />
+        </button>
+      </div>
+    </header>
+    <div style="overflow:clip">
+      <main id="main" class="wrap">
+        <slot />
+      </main>
+    </div>
+    <footer class="wrap">
+      © {author.name} · {author.alias}
+    </footer>
+  </body>
+</html>

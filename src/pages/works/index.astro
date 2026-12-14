@@ -1,0 +1,81 @@
+---
+import Layout from "../../Layout.astro";
+import Card from "../../Card.astro";
+import { catalog, url } from "../../data";
+import { categories, types, statuses } from "../../model";
+const items = await catalog();
+---
+
+<Layout title="Материалы">
+  <div class="heading">
+    <h1>Материалы</h1>
+    <a href={url("constellation/")}>Открыть созвездие ↗</a>
+  </div>
+  <form class="filters" role="search">
+    <input
+      name="query"
+      type="search"
+      placeholder="Название, описание или тег"
+      aria-label="Поиск"
+    />
+    {[
+      ["type", "Все типы", types],
+      ["categories", "Все категории", categories],
+      ["status", "Все статусы", statuses],
+    ].map(([key, title, values]) => (
+      <select name={String(key)} aria-label={String(title)}>
+        <option value="">{title}</option>
+        {Object.entries(values).map(([v, t]) => (
+          <option value={v}>{t}</option>
+        ))}
+      </select>
+    ))}
+  </form>
+  <p class="note" role="status">
+    <span id="count">{items.length}</span> из {items.length}{" "}
+    {items.some((w) => w.data.demo) &&
+      "· В каталоге есть предварительные записи"}
+  </p>
+  <div class="cards">
+    {items.map((item) => (
+      <Card item={item} />
+    ))}
+  </div>
+  <div class="panel" id="empty" hidden>
+    <h2>Ничего не найдено</h2>
+    <p>Попробуйте другой запрос или снимите фильтры.</p>
+    <button class="btn" type="button">
+      Сбросить фильтры
+    </button>
+  </div>
+</Layout>
+<script>
+  const form = document.querySelector("form")!;
+  const empty = document.querySelector<HTMLElement>("#empty")!;
+  function filter() {
+    const fields = new FormData(form);
+    let count = 0;
+    for (const card of document.querySelectorAll<HTMLElement>(".card")) {
+      card.hidden =
+        !card.dataset.search!.includes(
+          String(fields.get("query")).trim().toLowerCase(),
+        ) ||
+        ["type", "categories", "status"].some(
+          (k) =>
+            fields.get(k) &&
+            !card.dataset[k]?.split(" ").includes(String(fields.get(k))),
+        );
+      if (!card.hidden) count++;
+    }
+    document.querySelector("#count")!.textContent = String(count);
+    empty.hidden = !!count;
+  }
+  form.oninput = filter;
+  form.onsubmit = (e) => e.preventDefault();
+  empty.querySelector("button")!.onclick = () => {
+    form.reset();
+    filter();
+    form.querySelector("input")!.focus();
+  };
+  window.addEventListener("pageshow", filter);
+</script>

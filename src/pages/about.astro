@@ -1,0 +1,48 @@
+---
+import Layout from "../Layout.astro";
+import { author as a } from "../profile";
+import { url } from "../data";
+---
+
+<Layout title="Обо мне">
+  <div class="hero">
+    <div class="planet"></div>
+    <div class="intro">
+      <div class="eyebrow">Обо мне · {a.english}</div>
+      <h1>
+        {a.name}
+        <br />
+        <span>{a.alias}</span>
+      </h1>
+      <p>{a.intro}</p>
+      <div class="row">
+        <a class="btn primary" href={url("resume/")}>
+          Резюме ↗
+        </a>
+        <a class="btn" href={url("works/")}>
+          Материалы
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="cards">
+    {[
+      ["Интересы", a.interests],
+      ["Образование", a.education],
+      ["Опыт", a.experience],
+    ].map(([label, value]) => (
+      <section class="panel">
+        <h3>{label}</h3>
+        <p>{value || "Пока нет сведений."}</p>
+      </section>
+    ))}
+  </div>
+  <section class="panel">
+    <h2>Контакты</h2>
+    {a.contacts.length ? (
+      a.contacts.map((l) => <a href={l.url}>{l.title}</a>)
+    ) : (
+      <p>Публичные контакты пока не указаны.</p>
+    )}
+  </section>
+</Layout>

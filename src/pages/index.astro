@@ -1,0 +1,57 @@
+---
+import Layout from "../Layout.astro";
+import Icon from "../Icon.astro";
+import Card from "../Card.astro";
+import { catalog, url } from "../data";
+import { author } from "../profile";
+const featured = (await catalog()).filter((w) => w.data.featured);
+---
+
+<Layout title={author.name + " · " + author.alias}>
+  <section class="hero">
+    <div class="planet"></div>
+    <div class="intro">
+      <div class="eyebrow">
+        <Icon name="spark" />
+        Персональное пространство
+      </div>
+      <h1>
+        {author.name}
+        <br />
+        <span>{author.alias}</span>
+      </h1>
+      <p>{author.intro}</p>
+      <div class="row">
+        <a class="btn primary" href={url("works/")}>
+          <Icon name="grid" />
+          Материалы
+        </a>
+        <a class="btn" href={url("constellation/")}>
+          <Icon name="stars" />
+          Созвездие
+        </a>
+      </div>
+    </div>
+  </section>
+  {featured.length > 0 && (
+    <section>
+      <div class="heading">
+        <h2>
+          <Icon name="spark" />
+          Избранное
+        </h2>
+        <a href={url("works/")}>
+          Все материалы <Icon name="arrow" />
+        </a>
+      </div>
+      <div class="cards">
+        {featured.map((item) => (
+          <Card item={item} />
+        ))}
+      </div>
+      {featured.some((w) => w.data.demo) && (
+        <p class="note">Предварительная подборка · описания уточняются.</p>
+      )}
+    </section>
+  )}
+</Layout>
