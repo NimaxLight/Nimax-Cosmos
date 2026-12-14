@@ -9,7 +9,9 @@ const featured = (await catalog()).filter((w) => w.data.featured);
 
 <Layout title={author.name + " · " + author.alias}>
   <section class="hero">
-    <div class="planet"></div>
+    <div class="planet" aria-hidden="true">
+      <div class="planet-art"></div>
+    </div>
     <div class="intro">
       <div class="eyebrow">
         <Icon name="spark" />

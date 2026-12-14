@@ -10,7 +10,15 @@
   --glow: #44257247;
   --radius: 20px;
   --gap: clamp(16px, 2vw, 26px);
-  --display: "Unbounded Variable", sans-serif;
+  --font-display: "Jura Variable", sans-serif;
+  --font-body: "Comfortaa Variable", sans-serif;
+  --font-ui: var(--font-body);
+  --font-brand: var(--font-display);
+  --font-constellation: var(--font-display);
+  --font-metadata: var(--font-display);
+  --font-editorial: "Cormorant Garamond Variable", Georgia, serif;
+  --title-size: clamp(32px, 4.35vw, 62px);
+  --card-title: clamp(19px, 1.66vw, 24px);
 
   --shadow: 0 12px 35px #12092933;
 }
@@ -38,9 +46,7 @@ body {
   background:
     radial-gradient(ellipse at 75% 15%, var(--glow), transparent 55%), var(--bg);
   color: var(--text);
-  font:
-    500 16px/1.65 "Manrope Variable",
-    sans-serif;
+  font: 450 16px/1.72 var(--font-body);
   overflow-x: clip;
 }
 body:before {
@@ -88,8 +94,8 @@ h3 {
   justify-content: space-between;
 }
 .brand {
-  font: 550 19px var(--display);
-  letter-spacing: -0.7px;
+  font: 680 clamp(18px, 1.84vw, 26px) var(--font-brand);
+  letter-spacing: -0.03em;
   gap: 10px;
 }
 nav {
@@ -103,6 +109,7 @@ nav a {
   align-items: center;
   position: relative;
   font-size: 15px;
+  line-height: 1.5;
   font-weight: 650;
   color: var(--muted);
 }
@@ -150,7 +157,8 @@ button,
     transform var(--ease),
     border-color var(--ease);
   background: var(--veil);
-  font-weight: 700;
+  font-weight: 650;
+  line-height: 1.5;
 }
 button {
   padding: 0;
@@ -218,6 +226,10 @@ main:has(.hero) {
   left: 34%;
   top: 50%;
   transform: translateY(-50%);
+}
+.planet-art {
+  position: absolute;
+  inset: 0;
   background: url("./orbit.webp") center/cover;
   mask-image: radial-gradient(ellipse closest-side, #000 61%, transparent 100%);
 }
@@ -227,30 +239,30 @@ main:has(.hero) {
   opacity: 0.88;
 }
 .eyebrow {
-  font-size: 12px;
-  letter-spacing: 2.4px;
-  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  font-weight: 650;
   text-transform: uppercase;
 }
 h1,
 h2,
 h3 {
-  font-family: var(--display);
-  line-height: 1.22;
-  font-weight: 520;
-  letter-spacing: -0.035em;
+  font-family: var(--font-display);
+  line-height: 1.13;
+  font-weight: 680;
+  letter-spacing: -0.03em;
   margin: 0;
   overflow-wrap: anywhere;
 }
 h1 {
-  font-size: clamp(30px, 4vw, 54px);
+  font-size: var(--title-size);
   margin: 20px 0;
 }
 .hero h1 {
-  font-size: clamp(32px, 3.8vw, 51px);
+  font-size: clamp(28px, 4.35vw, 62px);
 }
 h1 span {
-  font-size: 1.18em;
+  font-size: 1.07em;
   color: var(--accent);
   background: linear-gradient(110deg, var(--accent), #a078ed 70%, #e0adff);
   background-clip: text;
@@ -271,6 +283,7 @@ li {
   margin: 18px 0 30px;
 }
 .intro p {
+  font-size: clamp(15px, 1.25vw, 17px);
   max-width: min(495px, 46%);
 }
 .row {
@@ -285,7 +298,7 @@ h3 {
   margin-bottom: 24px;
 }
 h2 {
-  font-size: clamp(21px, 2.1vw, 30px);
+  font-size: clamp(24px, 2.38vw, 33px);
   gap: 14px;
 }
 h2 .spark {
@@ -340,8 +353,9 @@ small {
 
 .art span,
 .chip {
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
   border-radius: 30px;
   border: 1px solid var(--line);
   padding: 4px 12px;
@@ -359,7 +373,8 @@ small {
   padding: 21px;
 }
 h3 {
-  font-size: clamp(16px, 1.38vw, 19px);
+  font-size: var(--card-title);
+  line-height: 1.15;
 }
 svg {
   flex-shrink: 0;
@@ -381,8 +396,8 @@ footer.wrap {
   .wrap {
     width: 92%;
   }
-  .brand {
-    font-size: 16px;
+  nav a {
+    font-size: 14px;
   }
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -426,9 +441,7 @@ footer.wrap {
   nav a {
     padding: 6px;
   }
-  .hero h1 {
-    font-size: 3.85vw;
-  }
+
   .intro p {
     max-width: 52%;
   }
@@ -450,11 +463,11 @@ footer.wrap {
     top: -9vw;
   }
   .hero h1 {
-    font-size: 6.25vw;
+    font-size: 7.8vw;
     margin: 14px 0;
   }
   .eyebrow {
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 1.6px;
   }
   .intro p {
@@ -465,7 +478,7 @@ footer.wrap {
     gap: 10px;
   }
   .btn {
-    font-size: 14px;
+    font-size: 13px;
     gap: 8px;
     padding: 12px 10px;
   }
@@ -484,7 +497,7 @@ footer.wrap {
   }
   .heading h2 {
     gap: 7px;
-    font-size: 18px;
+    font-size: 23px;
   }
   .heading .spark {
     width: 18px;
@@ -496,12 +509,12 @@ footer.wrap {
     padding-top: 30px;
   }
   .brand {
-    font-size: 14px;
+    font-size: 17px;
     gap: 6px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *:not(.planet-art) {
     transition: none !important;
     animation: none !important;
   }
@@ -519,14 +532,14 @@ footer.wrap {
   gap: 10px;
 }
 .reader {
-  max-width: 760px;
+  max-width: min(70ch, 760px);
   margin: 0 auto 60px;
-  font-size: 18px;
-  line-height: 1.85;
+  font-size: clamp(16px, 1.34vw, 18px);
+  line-height: 1.82;
   overflow-wrap: anywhere;
 }
 .reader h1 {
-  font-size: clamp(28px, 3.8vw, 46px);
+  font-size: min(var(--title-size), 60px);
 }
 .reader h2 {
   margin-top: 42px;
@@ -560,7 +573,8 @@ footer.wrap {
 }
 aside h2 {
   margin-top: 20px;
-  font-size: 23px;
+  font-size: var(--card-title);
+  line-height: 1.15;
 }
 #map {
   display: block;
@@ -574,12 +588,15 @@ aside h2 {
   cursor: grabbing;
 }
 .star text {
-  fill: white;
-  font-size: 18px;
-  font-weight: 650;
+  fill: #f2edf9;
+  font-family: var(--font-constellation);
+  font-size: 20px;
+  letter-spacing: -0.016em;
+  font-weight: 480;
   paint-order: stroke;
-  stroke: #14122d;
-  stroke-width: 5px;
+  stroke: #19163199;
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
 }
 @media (max-width: 980px) {
   .atlas {
@@ -593,18 +610,13 @@ aside h2 {
   .filters {
     grid-template-columns: 1fr;
   }
-  .star text {
-    font-size: 19px;
-  }
+
   .heading select {
     max-width: 46%;
   }
   .heading button {
     width: 37px;
     height: 37px;
-  }
-  .reader {
-    font-size: 16px;
   }
 }
 .orbit {
@@ -619,11 +631,6 @@ input::placeholder {
   color: var(--muted);
 }
 
-@media (min-width: 661px) and (max-width: 820px) {
-  .hero h1 {
-    font-size: 4vw;
-  }
-}
 @media (max-width: 360px) {
   .heading select {
     width: 100%;
@@ -633,4 +640,40 @@ input::placeholder {
     font-size: 13px;
     padding: 12px 6px;
   }
+}
+
+nav,
+.btn,
+button,
+input,
+select,
+.heading a,
+.note,
+#motion {
+  font-family: var(--font-ui);
+}
+.eyebrow,
+.chip,
+.art span,
+small,
+.reader .row,
+footer,
+time {
+  font-family: var(--font-metadata);
+}
+
+.editorial {
+  font: 470 clamp(20px, 1.8vw, 25px)/1.54 var(--font-editorial);
+  font-synthesis: none;
+  color: color-mix(in srgb, var(--text) 80%, var(--muted));
+  max-width: 60ch;
+  margin: 1.25em 0;
+  text-wrap: pretty;
+}
+.editorial p {
+  color: inherit;
+  margin-block: 0.8em;
+}
+blockquote.editorial {
+  font-style: italic;
 }
