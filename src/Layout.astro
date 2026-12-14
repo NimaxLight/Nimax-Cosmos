@@ -2,6 +2,7 @@
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/unbounded";
 import "./style.css";
+import "./motion.css";
 import Icon from "./Icon.astro";
 import { url } from "./data";
 import { author } from "./profile";
@@ -34,17 +35,60 @@ const path = Astro.url.pathname.slice(url().length);
         system = matchMedia("(prefers-color-scheme: light)");
       let choice;
       try {
+        root.dataset.motion = localStorage.getItem("motion") || "on";
         choice = localStorage.getItem("theme");
       } catch {}
       function theme() {
         root.dataset.theme = choice || (system.matches ? "light" : "dark");
       }
       theme();
-      system.onchange = theme;
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      function changeTheme() {
+        if (
+          !document.startViewTransition ||
+          reduced.matches ||
+          root.dataset.motion === "off"
+        )
+          return theme();
+        root.classList.add("changing");
+        const transition = document.startViewTransition(theme);
+        transition.finished.finally(() => root.classList.remove("changing"));
+      }
+      system.onchange = () => {
+        if (!choice) changeTheme();
+      };
+      window.addEventListener("pageshow", (e) => {
+        if (e.persisted) {
+          try {
+            choice = localStorage.getItem("theme");
+            root.dataset.motion = localStorage.getItem("motion") || "on";
+          } catch {}
+          theme();
+          updateMotion();
+        }
+      });
+      function updateMotion() {
+        const motion = document.querySelector("#motion");
+        motion.disabled = reduced.matches;
+        motion.textContent = reduced.matches
+          ? "Анимации отключены системой"
+          : root.dataset.motion === "off"
+            ? "Включить анимации"
+            : "Отключить анимации";
+      }
       document.addEventListener("DOMContentLoaded", () => {
+        updateMotion();
+        reduced.onchange = updateMotion;
+        document.querySelector("#motion").onclick = () => {
+          root.dataset.motion = root.dataset.motion === "off" ? "on" : "off";
+          try {
+            localStorage.setItem("motion", root.dataset.motion);
+          } catch {}
+          updateMotion();
+        };
         document.querySelector("#theme").onclick = () => {
           choice = root.dataset.theme === "dark" ? "light" : "dark";
-          theme();
+          changeTheme();
           try {
             localStorage.setItem("theme", choice);
           } catch {}
@@ -103,7 +147,39 @@ const path = Astro.url.pathname.slice(url().length);
       </main>
     </div>
     <footer class="wrap">
-      © {author.name} · {author.alias}
+      © {author.name} · {author.alias}{" "}
+      <button id="motion" type="button"></button>
     </footer>
+    <script>
+      const targets = document.querySelectorAll(
+        ".cards .card,main section:not(.hero),.planet,#map",
+      );
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const { target, isIntersecting } of entries) {
+            target.classList.toggle("outside", !isIntersecting);
+            if (
+              isIntersecting &&
+              !target.matches("#map,.planet") &&
+              !target.classList.contains("entered")
+            ) {
+              target.classList.add("entered");
+              observer.unobserve(target);
+            }
+          }
+        });
+        targets.forEach((t) => {
+          if (
+            t.matches(".planet,#map") ||
+            t.getBoundingClientRect().top >= innerHeight
+          )
+            observer.observe(t);
+          else if (t.matches(".card")) t.classList.add("entered");
+        });
+      }
+      document.addEventListener("visibilitychange", () =>
+        document.documentElement.classList.toggle("paused", document.hidden),
+      );
+    </script>
   </body>
 </html>

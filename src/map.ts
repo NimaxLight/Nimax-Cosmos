@@ -1,5 +1,5 @@
 const map = document.querySelector<SVGSVGElement>("#map")!;
-const space = map.querySelector("g")!;
+const space = map.querySelector<SVGGElement>("#space")!;
 const stars = Array.from(map.querySelectorAll<SVGGElement>(".star"));
 const lines = map.querySelectorAll("line");
 const kind = document.querySelector<HTMLSelectElement>("#kind")!;
@@ -9,7 +9,8 @@ let width = 1000,
   x = 0,
   y = 0,
   zoom = 1;
-function draw() {
+function draw(animate = false) {
+  space.classList.toggle("returning", animate);
   space.setAttribute("transform", `translate(${x} ${y}) scale(${zoom})`);
 }
 function scale(factor: number, cx = width / 2, cy = height / 2) {
@@ -23,7 +24,7 @@ const pos = (s: SVGGElement) =>
   narrow.matches
     ? [Number(s.dataset.y), Number(s.dataset.x) * 0.85]
     : [Number(s.dataset.x), Number(s.dataset.y)];
-function reset() {
+function reset(animate = false) {
   width = narrow.matches ? 550 : 1000;
   height = narrow.matches ? 850 : 550;
   map.setAttribute("viewBox", `0 0 ${width} ${height}`);
@@ -38,7 +39,7 @@ function reset() {
   }
   zoom = 1;
   x = y = 0;
-  draw();
+  draw(animate);
 }
 function select(id?: string) {
   const connected = new Set<string>();
@@ -49,14 +50,20 @@ function select(id?: string) {
   );
   for (const line of lines) {
     const { from, to } = line.dataset;
-    line.style.display = shown.has(from) && shown.has(to) ? "" : "none";
+    line.parentElement!.classList.toggle(
+      "filtered",
+      !shown.has(from) || !shown.has(to),
+    );
+    line.classList.toggle("reverse", to === id);
     const active = from === id || to === id;
     line.classList.toggle("active", active);
     if (active) connected.add((from === id ? to : from)!);
   }
   for (const s of stars) {
     const key = s.dataset.id!;
-    s.style.display = shown.has(key) ? "" : "none";
+    s.classList.toggle("filtered", !shown.has(key));
+    s.setAttribute("tabindex", shown.has(key) ? "0" : "-1");
+    s.setAttribute("aria-hidden", String(!shown.has(key)));
     s.setAttribute("aria-pressed", String(key === id));
     s.classList.toggle("linked", connected.has(key));
     document.getElementById("info-" + key)!.hidden = key !== id;
@@ -84,15 +91,15 @@ for (const s of stars) {
   };
 }
 kind.onchange = () => {
-  reset();
+  reset(true);
   select(
     stars.find((s) => !kind.value || kind.value === s.dataset.kind)?.dataset.id,
   );
 };
-narrow.onchange = reset;
+narrow.onchange = () => reset();
 document.getElementById("plus")!.onclick = () => scale(1.25);
 document.getElementById("minus")!.onclick = () => scale(0.8);
-document.getElementById("reset")!.onclick = reset;
+document.getElementById("reset")!.onclick = () => reset(true);
 map.onkeydown = (e) => {
   switch (e.key) {
     case "+":
@@ -115,8 +122,9 @@ map.onkeydown = (e) => {
       y -= 35;
       break;
     case "Home":
-      reset();
-      break;
+      reset(true);
+      e.preventDefault();
+      return;
     default:
       return;
   }
@@ -169,4 +177,14 @@ map.onlostpointercapture = () => {
   drag = undefined;
 };
 reset();
-select(stars[0]?.dataset.id);
+select(
+  stars.find((s) => !kind.value || kind.value === s.dataset.kind)?.dataset.id,
+);
+window.addEventListener("pageshow", () => {
+  if (
+    kind.value &&
+    map.querySelector(".star[aria-pressed=true]")?.getAttribute("data-kind") !==
+      kind.value
+  )
+    kind.dispatchEvent(new Event("change"));
+});

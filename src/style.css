@@ -11,7 +11,7 @@
   --radius: 20px;
   --gap: clamp(16px, 2vw, 26px);
   --display: "Unbounded Variable", sans-serif;
-  --ease: 0.22s ease;
+
   --shadow: 0 12px 35px #12092933;
 }
 :root[data-theme="light"] {
@@ -569,51 +569,9 @@ aside h2 {
   cursor: grab;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background:
-    url(./stars.svg),
-    radial-gradient(ellipse at 30% 42%, #43257488, transparent 58%),
-    radial-gradient(ellipse at 85% 70%, #27357588, transparent 58%), #100e21;
 }
 #map:active {
   cursor: grabbing;
-}
-line {
-  stroke: #ab98e580;
-  stroke-width: 1.6;
-}
-line.active {
-  stroke: #e2c4ff;
-  stroke-width: 2.4;
-}
-.star {
-  cursor: pointer;
-  color: #bbb5ff;
-  outline: none;
-}
-.star[data-kind="creative-work"] {
-  color: #ffb8ed;
-}
-.star[data-kind="research"] {
-  color: #9bedff;
-}
-.core {
-  fill: white;
-  filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 14px currentColor);
-}
-.halo {
-  fill: none;
-  stroke: transparent;
-}
-.star.linked .halo {
-  stroke: currentColor;
-  stroke-dasharray: 3 4;
-}
-.star:is(:hover, :focus, [aria-pressed="true"]) .halo {
-  stroke: white;
-  stroke-width: 2;
-}
-.star:focus-visible .halo {
-  stroke-width: 5;
 }
 .star text {
   fill: white;
@@ -661,33 +619,6 @@ input::placeholder {
   color: var(--muted);
 }
 
-[data-theme="light"] #map {
-  background:
-    radial-gradient(ellipse at 33% 48%, #ceb8edaa, transparent 60%),
-    radial-gradient(ellipse at 80% 60%, #fbceb6aa, transparent 55%), #ebe1f2;
-}
-[data-theme="light"] .star text {
-  fill: #32253d;
-  stroke: #eadff5;
-}
-[data-theme="light"] .star {
-  color: #603bac;
-}
-[data-theme="light"] .star[data-kind="creative-work"] {
-  color: #a53669;
-}
-[data-theme="light"] .star[data-kind="research"] {
-  color: #235886;
-}
-[data-theme="light"] line {
-  stroke: #7864978c;
-}
-[data-theme="light"] line.active {
-  stroke: #623390;
-}
-[data-theme="light"] .star:is(:hover, :focus, [aria-pressed="true"]) .halo {
-  stroke: #4e236a;
-}
 @media (min-width: 661px) and (max-width: 820px) {
   .hero h1 {
     font-size: 4vw;

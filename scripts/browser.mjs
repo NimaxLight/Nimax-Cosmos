@@ -44,6 +44,7 @@ try {
         );
         await page.screenshot({
           fullPage: true,
+          animations: "disabled",
           path:
             "screens/" +
             (route.slice(0, -1).replace("/", "-") || "home") +
@@ -72,7 +73,12 @@ try {
       await $("[data-id=translate]").press("Enter");
       assert.ok(await $("#info-translate").isVisible());
       await $("#kind").selectOption("creative-work");
-      assert.equal(await $(".star:visible").count(), 3);
+      await page.waitForFunction(
+        () =>
+          document.querySelectorAll(".star:not(.filtered)").length === 3 &&
+          getComputedStyle(document.querySelector(".star.filtered"))
+            .visibility === "hidden",
+      );
       const transform = () => $("#space").getAttribute("transform");
       const initial = await transform();
       await $("#plus").click();
@@ -89,8 +95,47 @@ try {
       await page.mouse.up();
       assert.notEqual(initial, await transform());
       await $("#theme").click();
+      await page.waitForFunction(
+        () => !document.documentElement.classList.contains("changing"),
+      );
       await page.reload();
       assert.notEqual(await $("html").getAttribute("data-theme"), colorScheme);
+      await page.locator(".heading a").click();
+      await page.waitForURL(root + "works/");
+      await $("input").fill("Архивы");
+      assert.equal(await $(".card:visible").count(), 1);
+      await $("input").fill("");
+      // Measure restoration after the catalog has finished entering and reflowing.
+      await page.evaluate(() => Promise.all(document.getAnimations()
+        .filter(a=>a.effect?.getTiming().iterations===1)
+        .map(a=>a.finished.catch(()=>{}))))
+      await page.evaluate(() => window.scrollTo(0, 420));
+      const top = await page.evaluate(() => scrollY);
+      await $(".card")
+        .nth(mobile ? 1 : 4)
+        .click();
+      await page.waitForURL(/works\/[\w-]+\/$/);
+      await page.goBack();
+      await page.waitForFunction((y) => Math.abs(window.scrollY - y) < 5, top);
+      await page.goForward();
+      await page.waitForURL(/works\/[\w-]+\/$/);
+      await page.goBack();
+      await $(".heading a").click();
+      await page.waitForURL(root + "constellation/");
+      await $("#plus").click();
+      assert.match(await transform(), /scale\(1\.25\)/);
+      await $("#motion").click();
+      await page.reload();
+      assert.equal(await $("html").getAttribute("data-motion"), "off");
+      await $("#motion").click();
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await $("#reset").click();
+      assert.equal(
+        await page.evaluate(() => document.getAnimations().length),
+        0,
+      );
+      await $("#theme").click();
+      assert.equal(await $("html").getAttribute("data-theme"), colorScheme);
       await page.close();
       console.log(width, colorScheme, "OK");
     }

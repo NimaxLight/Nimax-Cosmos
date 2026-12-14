@@ -1,0 +1,398 @@
+:root {
+  --micro: 170ms;
+  --enter: 390ms;
+  --panel-time: 300ms;
+  --page: 340ms;
+  --theme-time: 540ms;
+  --sky: 840ms;
+  --step: 54ms;
+  --drift: 34s;
+  --lift: 10px;
+  --shine: 0.78;
+  --curve: cubic-bezier(0.2, 0.72, 0.26, 1);
+  --ease: var(--micro) var(--curve);
+}
+@view-transition {
+  navigation: auto;
+}
+::view-transition-group(*) {
+  animation-duration: var(--page);
+  animation-timing-function: var(--curve);
+}
+nav a[aria-current]:after {
+  view-transition-name: nav-indicator;
+}
+.changing::view-transition-group(*) {
+  animation-duration: var(--theme-time);
+}
+.changing nav a[aria-current]:after {
+  view-transition-name: none;
+}
+#motion {
+  width: auto;
+  height: auto;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 20px;
+}
+#motion:empty {
+  display: none;
+}
+footer.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--lift);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes drift {
+  to {
+    translate: 0 -8px;
+    scale: 1.012;
+  }
+}
+@keyframes shimmer {
+  to {
+    opacity: var(--shine);
+  }
+}
+@keyframes dust {
+  to {
+    translate: 0 12px;
+    opacity: 0.63;
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes light {
+  from {
+    stroke-dashoffset: 0.15;
+    opacity: 0;
+  }
+  25%,
+  72% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @keyframes parallax {
+    to {
+      transform: translateY(60px);
+    }
+  }
+  html body:after {
+    animation: parallax linear both;
+    animation-timeline: scroll();
+    animation-range: 0 800px;
+  }
+}
+body:before {
+  animation: dust var(--drift) ease-in-out infinite alternate;
+}
+body:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: min(800px, 90vh);
+  background: radial-gradient(ellipse at 42% 38%, var(--glow), transparent 58%);
+  opacity: 0.28;
+  pointer-events: none;
+  animation: shimmer var(--drift) ease-in-out infinite alternate;
+}
+.planet {
+  animation: drift calc(var(--drift) / 2) ease-in-out infinite alternate;
+}
+.intro > *,
+main > h1,
+.heading h1,
+.lead,
+.reader h1,
+.card.entered,
+section.entered,
+aside > div:not([hidden]) {
+  animation: rise var(--enter) var(--curve) backwards;
+  animation-delay: calc(var(--index, 0) * var(--step));
+}
+.intro h1,
+.card:nth-child(3n + 2) {
+  --index: 1;
+}
+.intro p,
+.card:nth-child(3n) {
+  --index: 2;
+}
+.intro .row {
+  --index: 3;
+}
+button,
+.btn,
+.card,
+input,
+select {
+  transition:
+    transform var(--ease),
+    border-color var(--ease),
+    box-shadow var(--ease),
+    background-color var(--ease);
+}
+:is(button, .btn, .card):hover,
+input:focus,
+select:is(:hover, :focus) {
+  box-shadow: 0 5px 25px var(--glow);
+  border-color: var(--accent);
+}
+button:active,
+.btn:active {
+  transform: scale(0.97);
+}
+.card .up,
+.heading a svg,
+#theme svg {
+  transition: transform var(--ease);
+}
+.card:hover .up {
+  transform: translate(2px, -2px);
+}
+.heading a:hover svg {
+  transform: translateX(4px);
+}
+#theme:hover svg {
+  transform: rotate(22deg);
+}
+nav a:hover {
+  color: var(--accent);
+  text-shadow: 0 0 16px var(--accent);
+}
+.atlas aside {
+  background:
+    radial-gradient(ellipse at top right, var(--glow), transparent 65%),
+    var(--panel);
+}
+.atlas aside > div {
+  animation-duration: var(--panel-time);
+}
+#map {
+  background:
+    radial-gradient(ellipse at 90% 20%, #7045ad33, transparent 55%),
+    url(./night.webp) center/cover,
+    #110f25;
+  box-shadow:
+    inset 0 0 54px #130a3633,
+    var(--shadow);
+  isolation: isolate;
+}
+[data-theme="light"] #map {
+  background:
+    radial-gradient(ellipse at 85% 72%, #ffdec387, transparent 53%),
+    radial-gradient(ellipse at 22% 30%, #fffcf75c, transparent 57%),
+    url(./dawn.webp) center/cover,
+    #e6d9fc;
+  box-shadow:
+    inset 0 0 46px #79579b26,
+    var(--shadow);
+}
+#space.returning {
+  transition: transform var(--enter) var(--curve);
+}
+.star,
+.edge {
+  transition:
+    opacity var(--panel-time),
+    visibility var(--panel-time);
+}
+.filtered {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.edge {
+  pointer-events: none;
+}
+.edge line {
+  stroke: #d9ceff88;
+  stroke-width: 1.4;
+  transition: stroke var(--panel-time);
+}
+.edge line:first-child {
+  stroke-dasharray: 1;
+  animation: trace var(--sky) var(--curve) var(--panel-time) backwards;
+}
+.edge line.active {
+  stroke: #e7d8ff;
+  stroke-width: 2;
+}
+.edge .pulse {
+  opacity: 0;
+  stroke-dasharray: 0.15 1.1;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.edge .pulse.active {
+  stroke: white;
+  animation: light var(--sky) var(--curve);
+}
+.edge .pulse.active.reverse {
+  animation-name: light-back;
+}
+@keyframes light-back {
+  from {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+  25%,
+  72% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0.15;
+    opacity: 0;
+  }
+}
+[data-theme="light"] .edge line {
+  stroke: #72528f91;
+}
+[data-theme="light"] .edge line.active {
+  stroke: #7642a8;
+}
+[data-theme="light"] .edge .pulse.active {
+  stroke: #fffdf4;
+}
+.star {
+  cursor: pointer;
+  color: #c4b2ff;
+  outline: none;
+}
+.star[data-kind="creative-work"] {
+  color: #ffb3da;
+}
+.star[data-kind="research"] {
+  color: #94edff;
+}
+.star text,
+.flare {
+  animation: appear var(--enter) var(--curve) calc(var(--order) * var(--step))
+    backwards;
+}
+.flare {
+  pointer-events: none;
+  scale: var(--size);
+  transition: scale var(--panel-time) var(--curve);
+}
+.aura {
+  opacity: 0.24;
+  transition: opacity var(--panel-time);
+}
+.star:nth-child(odd) .rays {
+  animation: shimmer 4s ease-in-out calc(var(--order) * -0.7s) infinite
+    alternate;
+}
+.rays {
+  fill: currentColor;
+}
+.core {
+  fill: white;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  pointer-events: auto;
+}
+.track,
+.halo {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.3;
+  opacity: 0;
+  transition: opacity var(--panel-time);
+}
+.star.linked .halo {
+  opacity: 0.84;
+  stroke-dasharray: 3 5;
+}
+.star:is(:hover, :focus, [aria-pressed="true"]) .flare {
+  scale: 1.15;
+}
+.star:is(:hover, :focus, [aria-pressed="true"]) :is(.halo, .track) {
+  opacity: 1;
+}
+.star.linked .aura {
+  opacity: 0.55;
+  transition-delay: var(--panel-time);
+}
+.star:is(:hover, :focus, [aria-pressed="true"]) .aura {
+  opacity: 0.68;
+}
+.star:focus-visible .halo {
+  stroke-width: 4;
+}
+.star[aria-pressed="true"] text {
+  font-weight: 850;
+}
+[data-theme="light"] .star text {
+  fill: #2e2143;
+  stroke: #f5ebffcf;
+  stroke-width: 4px;
+}
+[data-theme="light"] .star {
+  color: #673cbd;
+}
+[data-theme="light"] .star[data-kind="creative-work"] {
+  color: #ad347a;
+}
+[data-theme="light"] .star[data-kind="research"] {
+  color: #246599;
+}
+[data-theme="light"] .aura {
+  opacity: 0.74;
+}
+[data-theme="light"] .star.linked .aura {
+  opacity: 1;
+}
+.outside:is(.planet, #map),
+#map.outside *,
+html.paused *,
+html.paused body:before,
+html.paused body:after {
+  animation-play-state: paused !important;
+}
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+:root[data-motion="off"]::view-transition-group(*),
+:root[data-motion="off"]::view-transition-old(*),
+:root[data-motion="off"]::view-transition-new(*) {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

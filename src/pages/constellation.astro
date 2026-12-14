@@ -42,36 +42,81 @@ const { nodes, edges } = graph(items);
       tabindex="0"
       aria-label="Карта материалов. Стрелки перемещают карту, плюс и минус меняют масштаб."
     >
+      <defs>
+        <radialGradient id="pearl">
+          <stop stop-color="white" />
+          <stop offset=".18" stop-color="white" stop-opacity=".85" />
+          <stop offset=".55" stop-color="#f8eeff" stop-opacity=".28" />
+          <stop offset="1" stop-color="#fff" stop-opacity="0" />
+        </radialGradient>
+        <path
+          id="ray"
+          d="M0 -32 Q1 -2 27 0 Q1 2 0 32 Q-1 2 -27 0 Q-1 -2 0 -32"
+        />
+      </defs>
       <g id="space">
         {edges.map(({ from, to }) => (
-          <line
-            data-from={from.id}
-            data-to={to.id}
-            x1={from.x}
-            y1={from.y}
-            x2={to.x}
-            y2={to.y}
-          />
+          <g class="edge">
+            <line
+              pathLength="1"
+              data-from={from.id}
+              data-to={to.id}
+              x1={from.x}
+              y1={from.y}
+              x2={to.x}
+              y2={to.y}
+            />
+            <line
+              class="pulse"
+              pathLength="1"
+              data-from={from.id}
+              data-to={to.id}
+              x1={from.x}
+              x2={to.x}
+              y1={from.y}
+              y2={to.y}
+            />
+          </g>
         ))}
         {nodes.map(({ id, x, y }, i) => (
           <g
             class="star"
+            style={`--order:${i % 10};--size:${items[i].data.featured ? 1.09 : 0.78 + (i % 3) * 0.07}`}
             tabindex="0"
             role="button"
-            aria-label={items[i].data.title}
+            aria-label={items[i].data.title + ", " + types[items[i].data.type]}
             data-id={id}
             data-x={x}
             data-y={y}
             data-kind={items[i].data.type}
             transform={"translate(" + x + " " + y + ")"}
           >
-            <circle r="33" fill="transparent" />
-            <circle class="halo" r="22" />
-            <circle class="core" r={items[i].data.featured ? 10 : 6} />
-            <path
-              d="M0 -27 Q1 -1 22 0 Q1 1 0 27 Q-1 1 -22 0 Q-1 -1 0 -27"
-              fill="currentColor"
-            />
+            <circle r="34" fill="transparent" />
+            <g class="flare">
+              <circle class="aura" r="52" fill="url(#pearl)" />
+              <circle class="halo" r="28" />
+              <ellipse class="track" rx="38" ry="17" transform="rotate(-32)" />
+              <g class="rays">
+                <use href="#ray" />
+                {items[i].data.type === "creative-work" ? (
+                  <use href="#ray" transform="rotate(45) scale(.66)" />
+                ) : items[i].data.type === "research" ? (
+                  <circle r="14" fill="none" stroke="currentColor" />
+                ) : items[i].data.type === "article" ? (
+                  <rect
+                    x="-12"
+                    y="-12"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    stroke="currentColor"
+                  />
+                ) : items[i].data.type === "case-study" ? (
+                  <use href="#ray" transform="rotate(30) scale(.8)" />
+                ) : null}
+              </g>
+              <circle class="core" r="6" />
+            </g>
             <text y="49" text-anchor="middle">
               {items[i].data.title}
             </text>
