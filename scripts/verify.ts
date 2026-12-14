@@ -5,6 +5,8 @@ import { base, site } from "../address.mjs";
 const read = (file: string) => readFileSync("dist/" + file, "utf8");
 const prefix = base.replace(/\/$/, "") + "/";
 const sitemap = read("sitemap-0.xml");
+assert.ok(!existsSync("dist/demo/media/index.html"));
+assert.ok(!sitemap.includes(prefix + "demo/media/"));
 const map = read("constellation/index.html");
 const catalog = read("works/index.html");
 for (const path of [
@@ -26,6 +28,7 @@ for (const { id } of items) {
 }
 assert.ok(read("404.html").includes("noindex"));
 for (const file of globSync("**/*.html", { cwd: "dist" })) {
+  assert.doesNotMatch(read(file), /<iframe\b/i, file);
   for (const [, link] of read(file).matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     assert.ok(link.startsWith(prefix), file + " → " + link);
     const path = link.slice(prefix.length).split(/[?#]/)[0];

@@ -1,6 +1,7 @@
 ---
 import Layout from "../../Layout.astro";
 import Card from "../../Card.astro";
+import Media from "../../media/Media.astro";
 import { catalog, url } from "../../data";
 import { types, statuses, categories, relations } from "../../model";
 import { render } from "astro:content";
@@ -43,6 +44,7 @@ const d = item.data;
       <p class="note">Предварительная запись. Описание и связи уточняются.</p>
     )}
     <Content />
+    <Media />
     {d.links.map((l) => (
       <p>
         <a href={l.url}>{l.title} ↗</a>

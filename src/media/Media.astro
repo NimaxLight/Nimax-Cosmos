@@ -1,0 +1,28 @@
+---
+import "./media.css";
+---
+
+<script>
+  import { youtubeId } from "./id";
+  for (const screen of document.querySelectorAll<HTMLElement>(
+    ".film .screen[data-youtube]",
+  )) {
+    const { youtube, title } = screen.dataset;
+    const button = screen.querySelector("button");
+    if (!button || !youtube || !youtubeId.test(youtube) || !title) continue;
+    button.hidden = false;
+    button.addEventListener(
+      "click",
+      () => {
+        const player = document.createElement("iframe");
+        player.title = title;
+        player.allowFullscreen = true;
+        player.referrerPolicy = "strict-origin-when-cross-origin";
+        player.src = "https://www.youtube-nocookie.com/embed/" + youtube;
+        screen.replaceChildren(player);
+        player.focus({ preventScroll: true });
+      },
+      { once: true },
+    );
+  }
+</script>
