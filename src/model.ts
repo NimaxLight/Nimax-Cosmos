@@ -12,6 +12,7 @@ export const categories = {
   infra: "Инфраструктура",
   games: "Игры",
   music: "Музыка",
+  professional: "Профессиональная деятельность",
 };
 export const statuses = {
   concept: "Концепция",

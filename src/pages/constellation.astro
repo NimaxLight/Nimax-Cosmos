@@ -118,7 +118,7 @@ const { nodes, edges } = graph(items);
               <circle class="core" r="6" />
             </g>
             <text y="49" text-anchor="middle">
-              {items[i].data.title}
+              {items[i].data.title.split(" — ")[0]}
             </text>
           </g>
         ))}
