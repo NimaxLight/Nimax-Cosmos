@@ -54,6 +54,21 @@ try {
             ".jpg",
           quality: 90,
         });
+        if (route === "works/optimum/") {
+          const images = $(".media:not(.gallery) [data-view-image]");
+          const first = images.first();
+          await first.click();
+          await $(".viewer[open]").waitFor();
+          await page.keyboard.press("ArrowLeft");
+          assert.equal(await $(".viewer img").getAttribute("src"), await images.last().evaluate(a => a.href));
+          await $("[data-next]").click();
+          assert.equal(await $(".viewer img").getAttribute("src"), await first.evaluate(a => a.href));
+          await $("[data-zoom]").click();
+          assert.ok(await $(".viewer.enlarged").isVisible());
+          await page.keyboard.press("Escape");
+          await $(".viewer[open]").waitFor({ state: "detached" });
+          assert.ok(await first.evaluate(a => a === document.activeElement));
+        }
         if (route === "works/") {
           await $("input").fill("Архивы");
           assert.equal(await $(".card:visible").count(), 1);
@@ -110,10 +125,10 @@ try {
         .filter(a=>a.effect?.getTiming().iterations===1)
         .map(a=>a.finished.catch(()=>{}))))
       await page.evaluate(() => window.scrollTo(0, 420));
+      const card = $(".card").nth(mobile ? 1 : 4);
+      await card.scrollIntoViewIfNeeded();
       const top = await page.evaluate(() => scrollY);
-      await $(".card")
-        .nth(mobile ? 1 : 4)
-        .click();
+      await card.click();
       await page.waitForURL(/works\/[\w-]+\/$/);
       await page.goBack();
       await page.waitForFunction((y) => Math.abs(window.scrollY - y) < 5, top);

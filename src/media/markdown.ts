@@ -44,7 +44,7 @@ function asset(path: string) {
 function figure(item: z.infer<typeof image>) {
   const src = asset(item.src);
   return `<figure>
-  <a href="${src}" target="_blank" rel="noopener" title="Открыть изображение в новой вкладке">
+  <a href="${src}" data-view-image title="Открыть изображение">
     <img loading="lazy" decoding="async" src="${src}" alt="${escape(item.alt)}">
   </a>
   ${item.caption ? `<figcaption>${escape(item.caption)}</figcaption>` : ""}

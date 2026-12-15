@@ -16,6 +16,8 @@ test("local figure paths, caption escaping and gallery", () => {
     "gallery:\n  - {src: optimum.svg, alt: Эллипсы}\n  - {src: lesson.svg, alt: Волна}",
   );
   assert.equal(gallery.match(/<img /g)?.length, 2);
+  assert.equal(gallery.match(/data-view-image/g)?.length, 2);
+  assert.doesNotMatch(gallery, /target="_blank"/);
   assert.doesNotMatch(gallery, /figcaption/);
 });
 test("reject missing alt, unsafe paths and missing files", () => {

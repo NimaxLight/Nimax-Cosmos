@@ -1,8 +1,25 @@
 ---
 import "./media.css";
+import Icon from "../Icon.astro";
+import "./viewer.css";
 ---
 
+<dialog class="viewer" aria-label="Просмотр изображений">
+  <div class="frame" tabindex="0" aria-label="Изображение" role="group"></div>
+  <div class="viewer-info" aria-live="polite" aria-atomic="true">
+    <span class="viewer-index"></span>
+    <span class="viewer-caption"></span>
+  </div>
+  <div class="viewer-controls">
+    <button data-prev aria-label="Предыдущее изображение"><Icon name="chevron" /></button>
+    <button data-zoom aria-label="Увеличить"><Icon name="zoomIn" /><Icon name="zoomOut" /></button>
+    <button data-close aria-label="Закрыть" autofocus><Icon name="close" /></button>
+    <button data-next aria-label="Следующее изображение"><Icon name="chevron" /></button>
+  </div>
+</dialog>
+
 <script>
+  import "./viewer.ts";
   import { youtubeId } from "./id";
   for (const screen of document.querySelectorAll<HTMLElement>(
     ".film .screen[data-youtube]",
