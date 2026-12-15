@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc"><title id="title">Непрерывность идентичности</title><desc id="desc">Замена модели A на B при восстановлении сохранённого состояния. Преемственность требует оценки поведения, а не дословного совпадения реплик.</desc>
+<defs><radialGradient id="bg" cx="50%" cy="43%" r="78%"><stop stop-color="#322443"/><stop offset="1" stop-color="#141421"/></radialGradient><linearGradient id="panel" x2="0.8" y2="1"><stop stop-color="#3a2f50"/><stop offset="1" stop-color="#242034"/></linearGradient><radialGradient id="halo"><stop stop-color="#d7b6ff" stop-opacity=".19"/><stop offset="1" stop-color="#d7b6ff" stop-opacity="0"/></radialGradient><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" stroke="#bfa3ed" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="0" width="1200" height="740" rx="26" fill="url(#bg)" stroke="#4e405f" stroke-width="1.3"/>
+<circle cx="151.61" cy="604.56" r="0.85" fill="#ddc9f8" opacity="0.1917238226733778" stroke="none" stroke-dasharray=""/>
+<circle cx="524.85" cy="713.19" r="1.5" fill="#ddc9f8" opacity="0.1029104202157266" stroke="none" stroke-dasharray=""/>
+<circle cx="892.88" cy="197.04" r="0.85" fill="#ddc9f8" opacity="0.271355885889639" stroke="none" stroke-dasharray=""/>
+<circle cx="1156.35" cy="403.66" r="0.65" fill="#ddc9f8" opacity="0.1254220172183755" stroke="none" stroke-dasharray=""/>
+<circle cx="294.26" cy="610.42" r="1.5" fill="#ddc9f8" opacity="0.10566654424210944" stroke="none" stroke-dasharray=""/>
+<circle cx="814.99" cy="511.12" r="1.5" fill="#ddc9f8" opacity="0.26670957224485115" stroke="none" stroke-dasharray=""/>
+<circle cx="904.99" cy="550.01" r="1.5" fill="#ddc9f8" opacity="0.2968143693900723" stroke="none" stroke-dasharray=""/>
+<circle cx="1111.34" cy="254.22" r="1.5" fill="#ddc9f8" opacity="0.19571833117955767" stroke="none" stroke-dasharray=""/>
+<circle cx="264.36" cy="181.88" r="1.1" fill="#ddc9f8" opacity="0.2585021421024706" stroke="none" stroke-dasharray=""/>
+<circle cx="44.52" cy="368.05" r="0.85" fill="#ddc9f8" opacity="0.145277917750744" stroke="none" stroke-dasharray=""/>
+<circle cx="936.84" cy="593.16" r="1.5" fill="#ddc9f8" opacity="0.26662944885164497" stroke="none" stroke-dasharray=""/>
+<circle cx="530.51" cy="209.94" r="1.5" fill="#ddc9f8" opacity="0.3073036171959338" stroke="none" stroke-dasharray=""/>
+<circle cx="309.13" cy="613.21" r="1.5" fill="#ddc9f8" opacity="0.26814459826510684" stroke="none" stroke-dasharray=""/>
+<circle cx="191.16" cy="326.25" r="1.5" fill="#ddc9f8" opacity="0.26712051725382846" stroke="none" stroke-dasharray=""/>
+<circle cx="573.62" cy="62.53" r="0.65" fill="#ddc9f8" opacity="0.19331932893507808" stroke="none" stroke-dasharray=""/>
+<circle cx="754.15" cy="284.28" r="1.5" fill="#ddc9f8" opacity="0.15048453859970334" stroke="none" stroke-dasharray=""/>
+<circle cx="382.58" cy="51.04" r="0.85" fill="#ddc9f8" opacity="0.16853113354164231" stroke="none" stroke-dasharray=""/>
+<circle cx="676.00" cy="241.49" r="0.65" fill="#ddc9f8" opacity="0.18229866596002253" stroke="none" stroke-dasharray=""/>
+<circle cx="533.31" cy="453.14" r="1.1" fill="#ddc9f8" opacity="0.16919426954487388" stroke="none" stroke-dasharray=""/>
+<circle cx="1137.48" cy="709.62" r="0.65" fill="#ddc9f8" opacity="0.1802347893330014" stroke="none" stroke-dasharray=""/>
+<circle cx="86.99" cy="549.15" r="0.85" fill="#ddc9f8" opacity="0.14298865141259592" stroke="none" stroke-dasharray=""/>
+<circle cx="968.48" cy="159.22" r="1.1" fill="#ddc9f8" opacity="0.2502583244885859" stroke="none" stroke-dasharray=""/>
+<circle cx="206.34" cy="112.83" r="1.5" fill="#ddc9f8" opacity="0.30576517552494553" stroke="none" stroke-dasharray=""/>
+<circle cx="292.44" cy="383.25" r="1.1" fill="#ddc9f8" opacity="0.24188035909182928" stroke="none" stroke-dasharray=""/>
+<circle cx="359.43" cy="336.85" r="0.65" fill="#ddc9f8" opacity="0.22804124474081675" stroke="none" stroke-dasharray=""/>
+<circle cx="823.56" cy="297.94" r="1.5" fill="#ddc9f8" opacity="0.12664580362560957" stroke="none" stroke-dasharray=""/>
+<circle cx="181.43" cy="552.61" r="0.85" fill="#ddc9f8" opacity="0.2230882781352715" stroke="none" stroke-dasharray=""/>
+<circle cx="715.52" cy="267.01" r="1.5" fill="#ddc9f8" opacity="0.10459427466541982" stroke="none" stroke-dasharray=""/>
+<circle cx="628.44" cy="120.24" r="0.65" fill="#ddc9f8" opacity="0.21678868861785744" stroke="none" stroke-dasharray=""/>
+<circle cx="1096.80" cy="350.65" r="1.1" fill="#ddc9f8" opacity="0.10841973856807528" stroke="none" stroke-dasharray=""/>
+<circle cx="645.15" cy="385.10" r="0.65" fill="#ddc9f8" opacity="0.24367846247696973" stroke="none" stroke-dasharray=""/>
+<circle cx="128.96" cy="64.84" r="1.1" fill="#ddc9f8" opacity="0.2855103673980581" stroke="none" stroke-dasharray=""/>
+<circle cx="128.06" cy="388.29" r="1.5" fill="#ddc9f8" opacity="0.29291000694992253" stroke="none" stroke-dasharray=""/>
+<circle cx="18.26" cy="237.25" r="1.5" fill="#ddc9f8" opacity="0.11105936946689976" stroke="none" stroke-dasharray=""/>
+<circle cx="637.38" cy="177.55" r="0.85" fill="#ddc9f8" opacity="0.26324141161429" stroke="none" stroke-dasharray=""/>
+<circle cx="923.68" cy="609.72" r="1.1" fill="#ddc9f8" opacity="0.10635060124801468" stroke="none" stroke-dasharray=""/>
+<circle cx="483.78" cy="189.06" r="0.65" fill="#ddc9f8" opacity="0.10556321139981968" stroke="none" stroke-dasharray=""/>
+<circle cx="953.04" cy="156.65" r="1.5" fill="#ddc9f8" opacity="0.134999694706767" stroke="none" stroke-dasharray=""/>
+<circle cx="61.17" cy="378.96" r="1.5" fill="#ddc9f8" opacity="0.2850414997877502" stroke="none" stroke-dasharray=""/>
+<circle cx="388.66" cy="289.90" r="0.65" fill="#ddc9f8" opacity="0.2666491779328822" stroke="none" stroke-dasharray=""/>
+<circle cx="1176.71" cy="457.93" r="1.5" fill="#ddc9f8" opacity="0.14250007331049933" stroke="none" stroke-dasharray=""/>
+<circle cx="322.34" cy="215.87" r="1.1" fill="#ddc9f8" opacity="0.15585795603795086" stroke="none" stroke-dasharray=""/>
+<circle cx="336.74" cy="277.40" r="0.65" fill="#ddc9f8" opacity="0.18673322266438463" stroke="none" stroke-dasharray=""/>
+<circle cx="162.05" cy="123.15" r="0.65" fill="#ddc9f8" opacity="0.2910059563662877" stroke="none" stroke-dasharray=""/>
+<circle cx="929.70" cy="362.23" r="1.5" fill="#ddc9f8" opacity="0.251033919419663" stroke="none" stroke-dasharray=""/>
+<circle cx="607.29" cy="725.22" r="0.85" fill="#ddc9f8" opacity="0.16341421323452449" stroke="none" stroke-dasharray=""/>
+<circle cx="583.66" cy="699.25" r="1.1" fill="#ddc9f8" opacity="0.2843241675451485" stroke="none" stroke-dasharray=""/>
+<circle cx="611.52" cy="676.94" r="0.85" fill="#ddc9f8" opacity="0.12083324683046226" stroke="none" stroke-dasharray=""/>
+<circle cx="603.94" cy="550.35" r="1.1" fill="#ddc9f8" opacity="0.2057693373597121" stroke="none" stroke-dasharray=""/>
+<circle cx="655.60" cy="450.64" r="1.1" fill="#ddc9f8" opacity="0.2707559034873325" stroke="none" stroke-dasharray=""/>
+<circle cx="235.87" cy="78.11" r="0.85" fill="#ddc9f8" opacity="0.2771879429079936" stroke="none" stroke-dasharray=""/>
+<circle cx="53.34" cy="715.48" r="0.65" fill="#ddc9f8" opacity="0.3101692324133227" stroke="none" stroke-dasharray=""/>
+<circle cx="534.34" cy="605.93" r="1.1" fill="#ddc9f8" opacity="0.1145345638103976" stroke="none" stroke-dasharray=""/>
+<circle cx="991.25" cy="420.62" r="1.5" fill="#ddc9f8" opacity="0.22474513904681634" stroke="none" stroke-dasharray=""/>
+<circle cx="1115.42" cy="270.63" r="1.5" fill="#ddc9f8" opacity="0.26576408064552937" stroke="none" stroke-dasharray=""/>
+<circle cx="835.32" cy="46.54" r="1.5" fill="#ddc9f8" opacity="0.1956243542222006" stroke="none" stroke-dasharray=""/>
+<circle cx="1014.74" cy="447.16" r="0.85" fill="#ddc9f8" opacity="0.17647980416127673" stroke="none" stroke-dasharray=""/>
+<circle cx="741.16" cy="304.45" r="0.65" fill="#ddc9f8" opacity="0.2882542279557523" stroke="none" stroke-dasharray=""/>
+<circle cx="80.42" cy="534.76" r="1.5" fill="#ddc9f8" opacity="0.30558402540386076" stroke="none" stroke-dasharray=""/>
+<circle cx="587.76" cy="227.13" r="0.85" fill="#ddc9f8" opacity="0.18646517306868796" stroke="none" stroke-dasharray=""/>
+<circle cx="931.30" cy="324.06" r="0.65" fill="#ddc9f8" opacity="0.13885843926371802" stroke="none" stroke-dasharray=""/>
+<circle cx="1173.75" cy="221.70" r="0.65" fill="#ddc9f8" opacity="0.2554886493548312" stroke="none" stroke-dasharray=""/>
+<circle cx="797.34" cy="176.41" r="1.5" fill="#ddc9f8" opacity="0.11698651412752328" stroke="none" stroke-dasharray=""/>
+<circle cx="14.47" cy="130.42" r="1.5" fill="#ddc9f8" opacity="0.19208575709445713" stroke="none" stroke-dasharray=""/>
+<circle cx="22.76" cy="41.51" r="0.85" fill="#ddc9f8" opacity="0.2901949716063839" stroke="none" stroke-dasharray=""/>
+<circle cx="716.11" cy="547.95" r="0.65" fill="#ddc9f8" opacity="0.19920851969252196" stroke="none" stroke-dasharray=""/>
+<circle cx="833.09" cy="50.21" r="0.85" fill="#ddc9f8" opacity="0.22340264882275654" stroke="none" stroke-dasharray=""/>
+<circle cx="175.77" cy="709.29" r="0.65" fill="#ddc9f8" opacity="0.24461402033260052" stroke="none" stroke-dasharray=""/>
+<circle cx="1118.13" cy="562.73" r="1.1" fill="#ddc9f8" opacity="0.1042477420160675" stroke="none" stroke-dasharray=""/>
+<circle cx="1094.70" cy="537.40" r="1.5" fill="#ddc9f8" opacity="0.23643079451234128" stroke="none" stroke-dasharray=""/>
+<circle cx="955.36" cy="434.78" r="1.1" fill="#ddc9f8" opacity="0.23185793964375928" stroke="none" stroke-dasharray=""/>
+<circle cx="1010.93" cy="527.13" r="1.1" fill="#ddc9f8" opacity="0.20560920055502024" stroke="none" stroke-dasharray=""/>
+<circle cx="854.53" cy="521.36" r="1.1" fill="#ddc9f8" opacity="0.19845047780387745" stroke="none" stroke-dasharray=""/>
+<circle cx="186.60" cy="261.11" r="0.65" fill="#ddc9f8" opacity="0.19406832685185788" stroke="none" stroke-dasharray=""/>
+<circle cx="270.94" cy="246.10" r="0.85" fill="#ddc9f8" opacity="0.1911359969263045" stroke="none" stroke-dasharray=""/>
+<circle cx="390.17" cy="249.75" r="0.65" fill="#ddc9f8" opacity="0.1262685022821453" stroke="none" stroke-dasharray=""/>
+<circle cx="234.50" cy="299.65" r="0.65" fill="#ddc9f8" opacity="0.2525165556465617" stroke="none" stroke-dasharray=""/>
+<circle cx="677.50" cy="549.08" r="0.65" fill="#ddc9f8" opacity="0.3067801001581595" stroke="none" stroke-dasharray=""/>
+<circle cx="676.15" cy="460.68" r="0.65" fill="#ddc9f8" opacity="0.27894453655235174" stroke="none" stroke-dasharray=""/>
+<circle cx="658.35" cy="464.13" r="1.5" fill="#ddc9f8" opacity="0.1435274273199407" stroke="none" stroke-dasharray=""/>
+<circle cx="1030.55" cy="540.49" r="0.85" fill="#ddc9f8" opacity="0.2725496303428575" stroke="none" stroke-dasharray=""/>
+<circle cx="833.03" cy="553.18" r="0.65" fill="#ddc9f8" opacity="0.11232375681379952" stroke="none" stroke-dasharray=""/>
+<circle cx="31.69" cy="635.10" r="0.65" fill="#ddc9f8" opacity="0.25285755772864715" stroke="none" stroke-dasharray=""/>
+<circle cx="827.99" cy="444.73" r="0.85" fill="#ddc9f8" opacity="0.28673492620536234" stroke="none" stroke-dasharray=""/>
+<circle cx="540.46" cy="86.29" r="1.5" fill="#ddc9f8" opacity="0.2863095626275815" stroke="none" stroke-dasharray=""/>
+<circle cx="1084.35" cy="716.39" r="0.65" fill="#ddc9f8" opacity="0.1299220386127512" stroke="none" stroke-dasharray=""/>
+<circle cx="1119.41" cy="22.36" r="0.85" fill="#ddc9f8" opacity="0.1943891018672928" stroke="none" stroke-dasharray=""/>
+<circle cx="1151.47" cy="618.32" r="0.85" fill="#ddc9f8" opacity="0.26425093187407556" stroke="none" stroke-dasharray=""/>
+<circle cx="407.55" cy="112.54" r="0.85" fill="#ddc9f8" opacity="0.31047474591069446" stroke="none" stroke-dasharray=""/>
+<circle cx="90.12" cy="630.82" r="0.65" fill="#ddc9f8" opacity="0.1118086791613008" stroke="none" stroke-dasharray=""/>
+<circle cx="506.34" cy="234.17" r="1.1" fill="#ddc9f8" opacity="0.15100557847254864" stroke="none" stroke-dasharray=""/>
+<circle cx="682.29" cy="366.83" r="0.85" fill="#ddc9f8" opacity="0.2009849331743911" stroke="none" stroke-dasharray=""/>
+<circle cx="154.29" cy="231.67" r="0.85" fill="#ddc9f8" opacity="0.2704604200824119" stroke="none" stroke-dasharray=""/>
+<circle cx="1131.60" cy="558.21" r="0.85" fill="#ddc9f8" opacity="0.2853450451898495" stroke="none" stroke-dasharray=""/>
+<circle cx="559.15" cy="356.24" r="0.65" fill="#ddc9f8" opacity="0.14937482004974328" stroke="none" stroke-dasharray=""/>
+<circle cx="914.28" cy="727.59" r="0.85" fill="#ddc9f8" opacity="0.27405024646844417" stroke="none" stroke-dasharray=""/>
+<circle cx="494.68" cy="351.46" r="0.85" fill="#ddc9f8" opacity="0.25045392544383094" stroke="none" stroke-dasharray=""/>
+<circle cx="694.75" cy="77.65" r="1.5" fill="#ddc9f8" opacity="0.2631348503537747" stroke="none" stroke-dasharray=""/>
+<circle cx="964.73" cy="54.62" r="0.85" fill="#ddc9f8" opacity="0.28869514403735286" stroke="none" stroke-dasharray=""/>
+<circle cx="1120.95" cy="71.51" r="1.1" fill="#ddc9f8" opacity="0.12124869546917066" stroke="none" stroke-dasharray=""/>
+<circle cx="491.28" cy="266.43" r="0.65" fill="#ddc9f8" opacity="0.10912803901079575" stroke="none" stroke-dasharray=""/>
+<circle cx="811.76" cy="272.35" r="1.1" fill="#ddc9f8" opacity="0.3160962821046418" stroke="none" stroke-dasharray=""/>
+<circle cx="805.98" cy="515.25" r="0.65" fill="#ddc9f8" opacity="0.30252485729647316" stroke="none" stroke-dasharray=""/>
+<circle cx="447.87" cy="434.30" r="0.85" fill="#ddc9f8" opacity="0.2961498281178192" stroke="none" stroke-dasharray=""/>
+<circle cx="675.78" cy="481.96" r="0.65" fill="#ddc9f8" opacity="0.11230757056405259" stroke="none" stroke-dasharray=""/>
+<circle cx="591.17" cy="289.70" r="1.5" fill="#ddc9f8" opacity="0.19356882824617855" stroke="none" stroke-dasharray=""/>
+<circle cx="1120.15" cy="722.79" r="0.65" fill="#ddc9f8" opacity="0.13930831149956063" stroke="none" stroke-dasharray=""/>
+<circle cx="967.77" cy="258.00" r="0.65" fill="#ddc9f8" opacity="0.27094310012039524" stroke="none" stroke-dasharray=""/>
+<circle cx="121.84" cy="717.87" r="1.1" fill="#ddc9f8" opacity="0.20839040911230539" stroke="none" stroke-dasharray=""/>
+<circle cx="1181.24" cy="683.13" r="0.65" fill="#ddc9f8" opacity="0.3146764736151139" stroke="none" stroke-dasharray=""/>
+<circle cx="74.78" cy="171.76" r="0.85" fill="#ddc9f8" opacity="0.2510159219446785" stroke="none" stroke-dasharray=""/>
+<circle cx="380.68" cy="275.93" r="1.1" fill="#ddc9f8" opacity="0.17053293744634757" stroke="none" stroke-dasharray=""/>
+<circle cx="935.26" cy="145.07" r="0.65" fill="#ddc9f8" opacity="0.11471336431287629" stroke="none" stroke-dasharray=""/>
+<circle cx="872.02" cy="474.42" r="1.5" fill="#ddc9f8" opacity="0.3181488775932525" stroke="none" stroke-dasharray=""/>
+<circle cx="180.92" cy="672.54" r="0.65" fill="#ddc9f8" opacity="0.307188237826468" stroke="none" stroke-dasharray=""/>
+<circle cx="531.69" cy="39.16" r="0.85" fill="#ddc9f8" opacity="0.17577704192202626" stroke="none" stroke-dasharray=""/>
+<circle cx="507.17" cy="385.50" r="0.65" fill="#ddc9f8" opacity="0.25192167691098877" stroke="none" stroke-dasharray=""/>
+<circle cx="513.40" cy="387.79" r="0.85" fill="#ddc9f8" opacity="0.30860386579174837" stroke="none" stroke-dasharray=""/>
+<circle cx="318.27" cy="406.46" r="0.65" fill="#ddc9f8" opacity="0.1638341655630866" stroke="none" stroke-dasharray=""/>
+<circle cx="629.36" cy="199.56" r="1.5" fill="#ddc9f8" opacity="0.2718035298592673" stroke="none" stroke-dasharray=""/>
+<circle cx="624.27" cy="136.05" r="1.1" fill="#ddc9f8" opacity="0.23104049699481266" stroke="none" stroke-dasharray=""/>
+<circle cx="897.20" cy="380.87" r="0.65" fill="#ddc9f8" opacity="0.1411609350371127" stroke="none" stroke-dasharray=""/>
+<circle cx="1114.24" cy="88.24" r="1.1" fill="#ddc9f8" opacity="0.1821104011619073" stroke="none" stroke-dasharray=""/>
+<circle cx="243.84" cy="535.11" r="1.1" fill="#ddc9f8" opacity="0.16255815806090798" stroke="none" stroke-dasharray=""/>
+<circle cx="57.43" cy="632.32" r="0.65" fill="#ddc9f8" opacity="0.1211560721126537" stroke="none" stroke-dasharray=""/>
+<circle cx="671.75" cy="208.29" r="0.65" fill="#ddc9f8" opacity="0.2740835196961799" stroke="none" stroke-dasharray=""/>
+<circle cx="604.93" cy="525.71" r="1.5" fill="#ddc9f8" opacity="0.313885307084518" stroke="none" stroke-dasharray=""/>
+<circle cx="845.03" cy="554.34" r="1.1" fill="#ddc9f8" opacity="0.19165630265949288" stroke="none" stroke-dasharray=""/>
+<circle cx="543.57" cy="178.31" r="0.65" fill="#ddc9f8" opacity="0.19608942626727854" stroke="none" stroke-dasharray=""/>
+<circle cx="1125.13" cy="357.23" r="1.1" fill="#ddc9f8" opacity="0.31987782053270103" stroke="none" stroke-dasharray=""/>
+<circle cx="991.77" cy="369.86" r="1.1" fill="#ddc9f8" opacity="0.2705043574867543" stroke="none" stroke-dasharray=""/>
+<circle cx="499.87" cy="450.38" r="0.85" fill="#ddc9f8" opacity="0.2772324610515331" stroke="none" stroke-dasharray=""/>
+<circle cx="56.73" cy="55.46" r="1.1" fill="#ddc9f8" opacity="0.17361763986742285" stroke="none" stroke-dasharray=""/>
+<circle cx="615.14" cy="386.58" r="1.1" fill="#ddc9f8" opacity="0.2777881332292974" stroke="none" stroke-dasharray=""/>
+<circle cx="217.14" cy="683.52" r="0.65" fill="#ddc9f8" opacity="0.11455567876426856" stroke="none" stroke-dasharray=""/>
+<circle cx="411.17" cy="490.44" r="0.85" fill="#ddc9f8" opacity="0.24480161279497728" stroke="none" stroke-dasharray=""/>
+<circle cx="675.91" cy="688.42" r="0.85" fill="#ddc9f8" opacity="0.29607456659209513" stroke="none" stroke-dasharray=""/>
+<circle cx="161.70" cy="233.81" r="0.85" fill="#ddc9f8" opacity="0.14764582827802633" stroke="none" stroke-dasharray=""/>
+<circle cx="225.47" cy="548.19" r="0.65" fill="#ddc9f8" opacity="0.2587983474477843" stroke="none" stroke-dasharray=""/>
+<circle cx="1181.96" cy="250.58" r="0.65" fill="#ddc9f8" opacity="0.21524287375217002" stroke="none" stroke-dasharray=""/>
+<circle cx="342.59" cy="567.66" r="0.85" fill="#ddc9f8" opacity="0.20562346970173273" stroke="none" stroke-dasharray=""/>
+<circle cx="558.22" cy="151.94" r="0.85" fill="#ddc9f8" opacity="0.252512045944312" stroke="none" stroke-dasharray=""/>
+<circle cx="390.87" cy="143.48" r="1.5" fill="#ddc9f8" opacity="0.18593109664476298" stroke="none" stroke-dasharray=""/>
+<circle cx="566.37" cy="697.06" r="1.5" fill="#ddc9f8" opacity="0.2420772878230936" stroke="none" stroke-dasharray=""/>
+<circle cx="121.54" cy="186.58" r="1.5" fill="#ddc9f8" opacity="0.11609927920077753" stroke="none" stroke-dasharray=""/>
+<circle cx="820.61" cy="397.86" r="1.1" fill="#ddc9f8" opacity="0.18828041599346423" stroke="none" stroke-dasharray=""/>
+<circle cx="887.97" cy="202.29" r="1.1" fill="#ddc9f8" opacity="0.19227449943516509" stroke="none" stroke-dasharray=""/>
+<circle cx="878.34" cy="284.02" r="0.85" fill="#ddc9f8" opacity="0.14868087998950255" stroke="none" stroke-dasharray=""/>
+<circle cx="782.01" cy="34.21" r="1.1" fill="#ddc9f8" opacity="0.17275918560748021" stroke="none" stroke-dasharray=""/>
+<circle cx="42.81" cy="100.22" r="1.1" fill="#ddc9f8" opacity="0.14385165054258237" stroke="none" stroke-dasharray=""/>
+<circle cx="728.13" cy="324.03" r="0.65" fill="#ddc9f8" opacity="0.3032335798889709" stroke="none" stroke-dasharray=""/>
+<circle cx="511.44" cy="441.05" r="0.85" fill="#ddc9f8" opacity="0.255833159443421" stroke="none" stroke-dasharray=""/>
+<circle cx="447.44" cy="391.58" r="0.65" fill="#ddc9f8" opacity="0.30859143273883605" stroke="none" stroke-dasharray=""/>
+<circle cx="893.70" cy="618.99" r="1.1" fill="#ddc9f8" opacity="0.23636512852772287" stroke="none" stroke-dasharray=""/>
+<circle cx="303.55" cy="683.98" r="0.85" fill="#ddc9f8" opacity="0.1820747308998833" stroke="none" stroke-dasharray=""/>
+<circle cx="736.30" cy="493.61" r="0.65" fill="#ddc9f8" opacity="0.3149692624289854" stroke="none" stroke-dasharray=""/>
+<circle cx="625.04" cy="573.25" r="0.65" fill="#ddc9f8" opacity="0.14081237397217863" stroke="none" stroke-dasharray=""/>
+<circle cx="502.58" cy="375.18" r="1.5" fill="#ddc9f8" opacity="0.28438623641790206" stroke="none" stroke-dasharray=""/>
+<circle cx="311.35" cy="527.74" r="0.65" fill="#ddc9f8" opacity="0.28860241776426004" stroke="none" stroke-dasharray=""/>
+<circle cx="1013.77" cy="710.63" r="0.65" fill="#ddc9f8" opacity="0.17950122214561492" stroke="none" stroke-dasharray=""/>
+<text x="42" y="40" text-anchor="start" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="16" font-weight="600" letter-spacing="2.3" fill="#bfa3ed">OPTIMUM  /  CONCEPTUAL ARCHITECTURE</text>
+<text x="1158" y="40" text-anchor="end" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="16" font-weight="400" letter-spacing="2" fill="#bfa3ed">03  /  03</text>
+<text x="42" y="87" text-anchor="start" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="34" font-weight="600" letter-spacing="0" fill="#f2eafb">Непрерывность идентичности</text>
+<text x="42" y="119" text-anchor="start" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="19" font-weight="400" letter-spacing="0" fill="#c7b9da">Вычислительный компонент может меняться; преемственность требует проверки</text>
+<rect x="100" y="163" width="330" height="112" rx="18" fill="url(#panel)" stroke="#74618c" stroke-width="1.3"/>
+<circle cx="128.00" cy="192.00" r="34.0" fill="url(#halo)" opacity="1" stroke="none" stroke-dasharray=""/>
+<path d="M128 182 Q129.8 190.2 138 192 Q129.8 193.8 128 202 Q126.2 193.8 118 192 Q126.2 190.2 128 182Z" fill="#bfa3ed"/>
+<circle cx="128.00" cy="192.00" r="2.4" fill="#f2eafb" opacity="1" stroke="none" stroke-dasharray=""/>
+<text x="151" y="199" text-anchor="start" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="18" font-weight="400" letter-spacing="0" fill="#c7b9da">До замены</text>
+<text x="265" y="241" text-anchor="middle" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="25" font-weight="600" letter-spacing="0" fill="#f2eafb">Языковая модель A</text>
+<rect x="770" y="163" width="330" height="112" rx="18" fill="url(#panel)" stroke="#74618c" stroke-width="1.3"/>
+<circle cx="798.00" cy="192.00" r="34.0" fill="url(#halo)" opacity="1" stroke="none" stroke-dasharray=""/>
+<path d="M798 182 Q799.8 190.2 808 192 Q799.8 193.8 798 202 Q796.2 193.8 788 192 Q796.2 190.2 798 182Z" fill="#bfa3ed"/>
+<circle cx="798.00" cy="192.00" r="2.4" fill="#f2eafb" opacity="1" stroke="none" stroke-dasharray=""/>
+<text x="821" y="199" text-anchor="start" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="18" font-weight="400" letter-spacing="0" fill="#c7b9da">После замены</text>
+<text x="935" y="241" text-anchor="middle" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="25" font-weight="600" letter-spacing="0" fill="#f2eafb">Языковая модель B</text>
+<path d="M430 221 H760" fill="none" stroke="#bfa3ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" marker-end="url(#arrow)"/>
+<text x="600" y="201" text-anchor="middle" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="21" font-weight="400" letter-spacing="0" fill="#f2eafb">Замена модели</text>
+<text x="600" y="248" text-anchor="middle" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="17" font-weight="400" letter-spacing="0" fill="#c7b9da">не обязательно новая личность</text>
+<path d="M265 275 V320 H600 M935 275 V320 H600 V340" fill="none" stroke="#bfa3ed" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<rect x="100" y="340" width="1000" height="195" rx="20" fill="#30253f" stroke="#aa8dce" stroke-width="1.8"/>
+<circle cx="132.00" cy="374.00" r="40.8" fill="url(#halo)" opacity="1" stroke="none" stroke-dasharray=""/>
+<path d="M132 362 Q134.16 371.84 144 374 Q134.16 376.16 132 386 Q129.84 376.16 120 374 Q129.84 371.84 132 362Z" fill="#eed0a6"/>
+<circle cx="132.00" cy="374.00" r="2.4" fill="#f2eafb" opacity="1" stroke="none" stroke-dasharray=""/>
+<text x="160" y="381" text-anchor="start" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="25" font-weight="600" letter-spacing="0" fill="#f2eafb">Сохраняемое личностное состояние</text>
+<text x="130" y="411" text-anchor="start" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="19" font-weight="400" letter-spacing="0" fill="#c7b9da">История и состояние отделены от конкретной языковой модели</text>
+<rect x="130" y="441" width="220" height="53" rx="10" fill="#211d31" stroke="#594768" stroke-width="1.3"/>
+<text x="240" y="473" text-anchor="middle" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="16.5" font-weight="400" letter-spacing="0" fill="#f2eafb">Память и опыт</text>
+<rect x="365" y="441" width="220" height="53" rx="10" fill="#211d31" stroke="#594768" stroke-width="1.3"/>
+<text x="475" y="473" text-anchor="middle" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="16.5" font-weight="400" letter-spacing="0" fill="#f2eafb">Особенности характера</text>
+<rect x="600" y="441" width="220" height="53" rx="10" fill="#211d31" stroke="#594768" stroke-width="1.3"/>
+<text x="710" y="473" text-anchor="middle" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="16.5" font-weight="400" letter-spacing="0" fill="#f2eafb">Убеждения</text>
+<rect x="835" y="441" width="220" height="53" rx="10" fill="#211d31" stroke="#594768" stroke-width="1.3"/>
+<text x="945" y="473" text-anchor="middle" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="16.5" font-weight="400" letter-spacing="0" fill="#f2eafb">Отношения и цели</text>
+<rect x="100" y="557" width="1000" height="82" rx="16" fill="#282339" stroke="#8a7355" stroke-width="1.3"/>
+<circle cx="131.00" cy="582.00" r="30.599999999999998" fill="url(#halo)" opacity="1" stroke="none" stroke-dasharray=""/>
+<path d="M131 573 Q132.62 580.38 140 582 Q132.62 583.62 131 591 Q129.38 583.62 122 582 Q129.38 580.38 131 573Z" fill="#eed0a6"/>
+<circle cx="131.00" cy="582.00" r="2.4" fill="#f2eafb" opacity="1" stroke="none" stroke-dasharray=""/>
+<text x="153" y="589" text-anchor="start" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="23" font-weight="600" letter-spacing="0" fill="#eed0a6">Условие преемственности — поведенческая проверка</text>
+<text x="130" y="616" text-anchor="start" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="18" font-weight="400" letter-spacing="0" fill="#c7b9da">Дословное совпадение реплик не требуется; дрейф не считается естественным развитием.</text>
+<path d="M42 695 H1158" fill="none" stroke="#534665" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=""/>
+<text x="42" y="718" text-anchor="start" font-family="Jura, Noto Sans, Segoe UI, sans-serif" font-size="17" font-weight="400" letter-spacing="0" fill="#c7b9da">Проектируемая возможность (ADR-018, ADR-019, ADR-025), не подтверждённая реализация.</text>
+</svg>
