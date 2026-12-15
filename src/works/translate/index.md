@@ -16,8 +16,6 @@ links:
     url: https://github.com/NimaxLight/Optimum-Translate/blob/v0.6.0/docs/ARCHITECTURE.md
   - title: Результаты испытаний и ограничения
     url: https://github.com/NimaxLight/Optimum-Translate/blob/v0.6.0/docs/EXTENSIBILITY.md
-related:
-  - id: pawchive
 ---
 
 **Версия:** 0.6.0 — Extensibility Update · 5 декабря 2026 г.  

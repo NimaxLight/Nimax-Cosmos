@@ -544,6 +544,26 @@ footer.wrap {
 .reader h2 {
   margin-top: 42px;
 }
+.reader table {
+  width: 100%;
+  margin-block: 1em;
+  border-collapse: collapse;
+  line-height: 1.5;
+  text-align: start;
+}
+.reader :is(th, td) {
+  padding: 0.65em clamp(6px, 1.5vw, 18px);
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.reader th {
+  text-align: inherit;
+  overflow-wrap: break-word;
+  font-family: var(--font-metadata);
+  font-weight: 650;
+  color: var(--accent);
+  background: var(--veil);
+}
 .reader :is(img, video, audio) {
   max-width: 100%;
   height: auto;
