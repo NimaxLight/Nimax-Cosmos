@@ -50,6 +50,7 @@ export const schema = z.strictObject({
     .string()
     .regex(/^[\w-]+(?:\/[\w-]+)*\.(svg|png|jpe?g|webp|avif)$/)
     .optional(),
+  showCoverInArticle: z.boolean().default(true),
   links: z
     .array(z.object({ title: label, url: z.url({ protocol: /^https?$/ }) }))
     .default([]),

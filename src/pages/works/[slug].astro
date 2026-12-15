@@ -39,7 +39,9 @@ const d = item.data;
       ))}
     </div>
     <p class="lead">{d.summary}</p>
-    {d.cover && <img class="cover" src={url(d.cover)} alt="" />}
+    {d.cover && d.showCoverInArticle && (
+      <img class="cover" src={url(d.cover)} alt="" />
+    )}
     {d.demo && (
       <p class="note">Предварительная запись. Описание и связи уточняются.</p>
     )}

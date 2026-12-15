@@ -15,6 +15,13 @@ test("metadata", () => {
   );
   assert.throws(() => visible([work("bad id")]));
 });
+test("article cover visibility", () => {
+  assert.equal(work("x").data.showCoverInArticle, true);
+  const data = work("x", { cover: "translate.svg", showCoverInArticle: false }).data;
+  assert.equal(data.showCoverInArticle, false);
+  assert.equal(data.cover, "translate.svg");
+  assert.throws(() => work("x", { showCoverInArticle: "false" }));
+});
 test("duplicate", () => assert.throws(() => visible([b, b])));
 test("missing and self references", () => {
   assert.throws(() => visible([a]));
