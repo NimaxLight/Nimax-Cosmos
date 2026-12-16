@@ -2,6 +2,7 @@
 title: Overture
 summary: Проект игровой модификации.
 type: project
+draft: true
 categories: [games]
 tags: [модификации]
 position: [698, 478]

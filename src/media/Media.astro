@@ -27,6 +27,21 @@ import "./viewer.css";
     const { youtube, title } = screen.dataset;
     const button = screen.querySelector("button");
     if (!button || !youtube || !youtubeId.test(youtube) || !title) continue;
+    const poster = screen.querySelector("img");
+    if (poster) {
+      const arrange = () => {
+        if (!poster.naturalWidth || !poster.isConnected) return;
+        const ratio = poster.naturalWidth / poster.naturalHeight;
+        if (Math.abs(ratio - 16 / 9) < 0.01) return;
+        const backdrop = poster.cloneNode() as HTMLImageElement;
+        backdrop.className = "poster-backdrop";
+        poster.before(backdrop);
+        poster.className = "poster-art";
+        if (ratio <= 1.15) screen.classList.add("album-preview");
+      };
+      if (poster.complete) arrange();
+      else poster.addEventListener("load", arrange, { once: true });
+    }
     button.hidden = false;
     button.addEventListener(
       "click",
@@ -36,6 +51,7 @@ import "./viewer.css";
         player.allowFullscreen = true;
         player.referrerPolicy = "strict-origin-when-cross-origin";
         player.src = "https://www.youtube-nocookie.com/embed/" + youtube;
+        screen.classList.remove("album-preview");
         screen.replaceChildren(player);
         player.focus({ preventScroll: true });
       },

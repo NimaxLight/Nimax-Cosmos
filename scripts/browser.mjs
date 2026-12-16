@@ -8,6 +8,42 @@ const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || "msedge",
 });
 const errors = [];
+// Check the rendered music map, including the mobile arrangement and actual font metrics.
+function musicOverlaps() {
+  const conflicts = [];
+  const lines = [...document.querySelectorAll(".edge line:first-child")].map(line => ({
+    name: line.dataset.from + " → " + line.dataset.to,
+    segment: [0, line.getTotalLength()].map(distance =>
+      line.getPointAtLength(distance).matrixTransform(line.getScreenCTM())),
+  }));
+  const labels = [...document.querySelectorAll(".star text")].map(text => ({
+    name: text.closest(".star").dataset.id,
+    box: text.getBoundingClientRect(),
+  }));
+  const side = (a,b,c) => (b.x-a.x)*(c.y-a.y) - (b.y-a.y)*(c.x-a.x);
+  function crosses([a,b], [c,d]) {
+    return side(a,b,c)*side(a,b,d)<0 && side(c,d,a)*side(c,d,b)<0;
+  }
+  for (const [i,line] of lines.entries()) {
+    for (const other of lines.slice(i+1)) {
+      if (crosses(line.segment, other.segment)) conflicts.push([line.name,other.name]);
+    }
+  }
+  for (const [i,{name,box}] of labels.entries()) {
+    const {left,right,top,bottom} = box;
+    for (const other of labels.slice(i+1)) {
+      const b = other.box;
+      if (left<b.right && right>b.left && top<b.bottom && bottom>b.top)
+        conflicts.push([name,other.name]);
+    }
+    const corners = [[left,top],[right,top],[right,bottom],[left,bottom]].map(([x,y])=>({x,y}));
+    for (const line of lines) {
+      if (corners.some((p,j)=>crosses(line.segment,[p,corners[(j+1)%4]])))
+        conflicts.push([name,line.name]);
+    }
+  }
+  return conflicts;
+}
 mkdirSync("screens", { recursive: true });
 try {
   for (const width of [1440, 390])
@@ -105,6 +141,8 @@ try {
       await $("#info-music-path .primary").click();
       await waitForPage(root+"constellation/music-path/");
       await settled();
+      await page.evaluate(() => document.fonts.ready);
+      assert.deepEqual(await page.evaluate(musicOverlaps), []);
       await $(".map-back").click();
       await waitForPage(root+"constellation/");
       await settled();

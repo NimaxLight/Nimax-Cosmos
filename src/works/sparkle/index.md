@@ -2,6 +2,7 @@
 title: S.P.A.R.K.L.E. Advisor
 summary: Модификация советника Stellaris.
 type: project
+draft: true
 categories: [games]
 tags: [Stellaris, модификации]
 position: [645, 343]

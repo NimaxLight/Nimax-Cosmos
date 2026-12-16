@@ -2,8 +2,8 @@
 title: "Pinkie's Present"
 type: creative-work
 categories: [music]
-position: [510, 180]
-mobilePosition: [95, 497]
+position: [502, 151]
+mobilePosition: [125, 780]
 parent: music-path
 summary: "Ремикс на песню Daniel Ingram, которым я не был доволен уже в момент публикации."
 tags: ["ремикс", "MLP"]

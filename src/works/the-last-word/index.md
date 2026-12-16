@@ -2,8 +2,8 @@
 title: "The Last Word"
 type: creative-work
 categories: [music]
-position: [686, 248]
-mobilePosition: [120, 597]
+position: [720, 258]
+mobilePosition: [268, 498]
 parent: music-path
 summary: "Музыкальное прощание и благодарность человеку, оставившему след в моей жизни."
 tags: ["авторская композиция", "личное"]

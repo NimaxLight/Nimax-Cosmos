@@ -2,8 +2,8 @@
 title: "Diplomatic Mission"
 type: creative-work
 categories: [music]
-position: [399, 463]
-mobilePosition: [270, 504]
+position: [890, 362]
+mobilePosition: [451, 588]
 parent: music-path
 summary: "Воображаемый саундтрек к лунной экспедиции из рассказа «Обретённая Эквестрия»."
 tags: ["авторская композиция", "литературное вдохновение", "космос"]

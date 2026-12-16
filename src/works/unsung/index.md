@@ -2,8 +2,8 @@
 title: "Unsung"
 type: creative-work
 categories: [music]
-position: [320, 150]
-mobilePosition: [95, 224]
+position: [478, 363]
+mobilePosition: [84, 591]
 parent: music-path
 summary: "Музыкальная интерпретация рассказа Background Pony: три стиля, одна мелодия и голос лиры."
 tags: ["авторская композиция", "литературное вдохновение", "MLP"]

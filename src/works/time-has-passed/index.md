@@ -3,7 +3,7 @@ title: "Time Has Passed"
 type: creative-work
 categories: [music]
 position: [872, 283]
-mobilePosition: [325, 623]
+mobilePosition: [449, 491]
 parent: music-path
 related:
   - id: the-last-word

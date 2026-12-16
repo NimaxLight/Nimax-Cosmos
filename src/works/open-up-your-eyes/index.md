@@ -2,8 +2,8 @@
 title: "Open Up Your Eyes"
 type: creative-work
 categories: [music]
-position: [536, 383]
-mobilePosition: [455, 497]
+position: [323, 146]
+mobilePosition: [95, 496]
 parent: music-path
 summary: "Ремикс на песню из полнометражного фильма My Little Pony, завершающий 2017 год."
 tags: ["ремикс", "MLP"]

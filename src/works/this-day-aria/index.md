@@ -2,7 +2,7 @@
 title: "This Day Aria"
 type: creative-work
 categories: [music]
-position: [886, 450]
+position: [882, 466]
 mobilePosition: [453, 414]
 parent: music-path
 summary: "Ремикс на песню Daniel Ingram с изменённой тональностью и самостоятельной аранжировкой."
