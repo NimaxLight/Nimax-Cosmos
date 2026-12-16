@@ -1,6 +1,6 @@
 ---
 import type { Work } from "./model";
-import { types, statuses } from "./model";
+import { types, statuses, releaseDate, formatDate } from "./model";
 import Icon from "./Icon.astro";
 import { url } from "./data";
 interface Props {
@@ -9,6 +9,7 @@ interface Props {
 const {
   item: { id, data: d },
 } = Astro.props;
+const date = releaseDate(Astro.props.item);
 const seed = Array.from(id).reduce(
   (a, c) => (a * 31 + c.charCodeAt(0)) >>> 0,
   0,
@@ -51,7 +52,12 @@ const seed = Array.from(id).reduce(
       {d.title}
       <Icon name="up" />
     </h3>
-    <p>{d.summary}</p>
+    {d.summary && <p>{d.summary}</p>}
+    {date && (
+      <small>
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      </small>
+    )}
     <slot />
     {d.status && <small>{statuses[d.status]}</small>}
   </div>

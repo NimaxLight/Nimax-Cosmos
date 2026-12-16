@@ -347,7 +347,7 @@ small {
 .art img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   position: absolute;
 }
 
@@ -528,7 +528,7 @@ footer.wrap {
 }
 .filters {
   display: grid;
-  grid-template-columns: 2fr repeat(3, 1fr);
+  grid-template-columns: 2fr repeat(4, 1fr);
   gap: 10px;
 }
 .reader {
@@ -697,3 +697,31 @@ time {
 blockquote.editorial {
   font-style: italic;
 }
+
+.reader .cover {
+  display:block;
+  max-height: min(72vh,720px);
+  margin: var(--gap) auto;
+  object-fit: contain;
+}
+.reader .map-links { margin-block: var(--gap); }
+.reader a.btn { color:white; text-decoration:none; }
+.atlas .btn + .btn { margin-top:12px; }
+.chronicle h3 { margin: 24px 0 8px; color: var(--accent); }
+.reader .chronicle a {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding: 14px 6px;
+  border-bottom:1px solid var(--line);
+  text-decoration:none;
+  color:var(--text);
+  transition: background var(--ease);
+}
+.reader .chronicle a:hover { background:var(--veil); }
+.chronicle a span:first-child { flex:1; }
+.chronicle a span:last-child { color:var(--accent); }
+.chronicle time { font-size:14px; color:var(--muted); }
+.star text { pointer-events:none; }
+
+#map.dense .star:is(:hover, :focus, [aria-pressed="true"]) .flare { scale:0.84; }

@@ -2,8 +2,12 @@
 import Layout from "../../Layout.astro";
 import Card from "../../Card.astro";
 import { catalog, url } from "../../data";
-import { categories, types, statuses } from "../../model";
+import { categories, types, statuses, chronological } from "../../model";
 const items = await catalog();
+const indices = new Map(items.map((item, i) => [item.id, i]));
+const orders = [items, chronological(items), chronological(items, true)].map(
+  (list) => list.map((w) => indices.get(w.id)),
+);
 ---
 
 <Layout title="Материалы">
@@ -30,13 +34,18 @@ const items = await catalog();
         ))}
       </select>
     ))}
+    <select name="sort" aria-label="Сортировка">
+      <option value="0">По умолчанию</option>
+      <option value="1">Сначала ранние</option>
+      <option value="2">Сначала новые</option>
+    </select>
   </form>
   <p class="note" role="status">
     <span id="count">{items.length}</span> из {items.length}{" "}
     {items.some((w) => w.data.demo) &&
       "· В каталоге есть предварительные записи"}
   </p>
-  <div class="cards">
+  <div class="cards" data-orders={JSON.stringify(orders)}>
     {items.map((item) => (
       <Card item={item} />
     ))}
@@ -52,8 +61,17 @@ const items = await catalog();
 <script>
   const form = document.querySelector("form")!;
   const empty = document.querySelector<HTMLElement>("#empty")!;
+  const grid = document.querySelector<HTMLElement>(".cards")!;
+  const cards = Array.from(grid.children);
+  const orders: number[][] = JSON.parse(grid.dataset.orders!);
+  let current = "0";
   function filter() {
     const fields = new FormData(form);
+    const sort = String(fields.get("sort"));
+    if (current !== sort) {
+      grid.append(...orders[Number(sort)].map((i) => cards[i]));
+      current = sort;
+    }
     let count = 0;
     for (const card of document.querySelectorAll<HTMLElement>(".card")) {
       card.hidden =

@@ -21,8 +21,16 @@ try {
       page.setDefaultTimeout(4500);
       page.on("pageerror", (e) => errors.push(e.message));
       page.on("console", (m) => {
-        if (m.type() === "error") errors.push(m.text());
+        if (m.type() === "error") errors.push(page.url()+" "+m.text());
       });
+      // Let the browser reveal the new document before the next navigation.
+      const waitForPage = async (url) => {
+        await page.waitForURL(url);
+        await page.evaluate(async () => {
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await document.activeViewTransition?.finished;
+        });
+      };
       const $ = (s) => page.locator(s);
       for (const route of [
         "",
@@ -76,21 +84,46 @@ try {
           assert.ok(await $("#empty").isVisible());
           await $("#empty button").click();
           await $("[name=type]").selectOption("creative-work");
-          assert.equal(await $(".card:visible").count(), 3);
+          const musicCount = await $(".card[data-type=creative-work]").count();
+          assert.ok(musicCount >= 2);
+          assert.equal(await $(".card:visible").count(), musicCount);
+          await $("[name=sort]").selectOption("2");
+          assert.equal(await $(".card:visible").count(), musicCount);
           await $("[name=status]").selectOption("archived");
           assert.ok(await $("#empty").isVisible());
         }
       }
-      const star = $("[data-id=lesson] .core");
+      assert.equal(await $("[data-id=lesson]").count(), 0);
+      const star = $("[data-id=music-path] .core");
       if (mobile) await star.tap({ force: true });
       else await star.click({ force: true });
+      const sky = await $("#map").elementHandle();
+      const settled = async () => {
+        await page.waitForSelector("main:not([aria-busy]) #map");
+        assert.ok(await sky.evaluate(node => node === document.querySelector("#map")));
+      };
+      await $("#info-music-path .primary").click();
+      await waitForPage(root+"constellation/music-path/");
+      await settled();
+      await $(".map-back").click();
+      await waitForPage(root+"constellation/");
+      await settled();
+      assert.ok(await $("#info-music-path").isVisible());
+      await page.goBack();
+      await waitForPage(root+"constellation/music-path/");
+      await settled();
+      await $("[data-id=lesson]").press("Enter");
       assert.ok(await $("#info-lesson").isVisible());
+      await $(".map-list").click();
+      await waitForPage(root+"works/music-path/");
+      assert.ok(await $(".chronicle a[href$='/lesson/']").isVisible());
+      await page.goto(root+"constellation/");
       await $("[data-id=translate]").press("Enter");
       assert.ok(await $("#info-translate").isVisible());
-      await $("#kind").selectOption("creative-work");
+      await $("#kind").selectOption("project");
       await page.waitForFunction(
         () =>
-          document.querySelectorAll(".star:not(.filtered)").length === 3 &&
+          document.querySelectorAll(".star:not(.filtered)").length === document.querySelectorAll(".star[data-kind=project]").length &&
           getComputedStyle(document.querySelector(".star.filtered"))
             .visibility === "hidden",
       );
@@ -115,8 +148,8 @@ try {
       );
       await page.reload();
       assert.notEqual(await $("html").getAttribute("data-theme"), colorScheme);
-      await page.locator(".heading a").click();
-      await page.waitForURL(root + "works/");
+      await page.locator(".map-list").click();
+      await waitForPage(root + "works/");
       await $("input").fill("Архивы");
       assert.equal(await $(".card:visible").count(), 1);
       await $("input").fill("");
@@ -129,14 +162,16 @@ try {
       await card.scrollIntoViewIfNeeded();
       const top = await page.evaluate(() => scrollY);
       await card.click();
-      await page.waitForURL(/works\/[\w-]+\/$/);
+      await waitForPage(/works\/[\w-]+\/$/);
       await page.goBack();
+      await waitForPage(root+"works/");
       await page.waitForFunction((y) => Math.abs(window.scrollY - y) < 5, top);
       await page.goForward();
-      await page.waitForURL(/works\/[\w-]+\/$/);
+      await waitForPage(/works\/[\w-]+\/$/);
       await page.goBack();
+      await waitForPage(root+"works/");
       await $(".heading a").click();
-      await page.waitForURL(root + "constellation/");
+      await waitForPage(root + "constellation/");
       await $("#plus").click();
       assert.match(await transform(), /scale\(1\.25\)/);
       await $("#motion").click();

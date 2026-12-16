@@ -34,6 +34,12 @@ const label = z.string().trim().min(1);
 const date = z.coerce.date().optional();
 export const schema = z.strictObject({
   title: label,
+  parent: slug.optional(),
+  starLabel: label.optional(),
+  timeline: z.boolean().default(false),
+  mobilePosition: z
+    .tuple([z.number().min(30).max(520), z.number().min(30).max(800)])
+    .optional(),
   summary: label.optional(),
   type: z.enum(Object.keys(types) as [keyof typeof types]),
   categories: z
@@ -81,6 +87,20 @@ export function visible<T extends Work>(items: T[]) {
     for (const link of data.related)
       if (!ids.has(link.id) || link.id === id)
         throw Error(id + " → " + link.id);
+  const byId = new Map(items.map((w) => [w.id, w]));
+  for (const work of items) {
+    const seen = new Set([work.id]);
+    let parent = work.data.parent;
+    while (parent) {
+      const owner = byId.get(parent);
+      if (!owner) throw Error(work.id + ": missing parent " + parent);
+      if (seen.has(parent)) throw Error(work.id + ": cycle at " + parent);
+      if (!work.data.draft && owner.data.draft)
+        throw Error(work.id + ": draft parent " + parent);
+      seen.add(parent);
+      parent = owner.data.parent;
+    }
+  }
   const published = items.filter((w) => !w.data.draft);
   const allowed = new Set(published.map((w) => w.id));
   return published
@@ -97,8 +117,18 @@ export function visible<T extends Work>(items: T[]) {
         a.data.title.localeCompare(b.data.title, "ru"),
     );
 }
-export function graph(items: Work[]) {
-  const works = visible(items);
+export function levelItems<T extends Work>(items: T[], parent?: string) {
+  const local = items.filter((w) => w.data.parent === parent);
+  return parent
+    ? local.sort(
+        (a, b) =>
+          (a.data.position?.[1] ?? 0) - (b.data.position?.[1] ?? 0) ||
+          (a.data.position?.[0] ?? 0) - (b.data.position?.[0] ?? 0),
+      )
+    : local;
+}
+export function graph(items: Work[], parent?: string) {
+  const works = levelItems(visible(items), parent);
   const nodes = works.map(({ id, data }) => {
     let hash = 0;
     for (const c of id) hash = (hash * 31 + c.charCodeAt(0)) >>> 0;
@@ -109,10 +139,50 @@ export function graph(items: Work[]) {
     return { id, x, y };
   });
   const edges = works.flatMap(({ id, data }) =>
-    data.related.map((r) => ({
-      from: nodes.find((n) => n.id === id)!,
-      to: nodes.find((n) => n.id === r.id)!,
-    })),
+    data.related
+      .filter((r) => nodes.some((n) => n.id === r.id))
+      .map((r) => ({
+        from: nodes.find((n) => n.id === id)!,
+        to: nodes.find((n) => n.id === r.id)!,
+      })),
   );
   return { nodes, edges };
+}
+
+export const mapPath = (id?: string) =>
+  id ? "constellation/" + id + "/" : "constellation/";
+export function levels(items: Work[]) {
+  return [
+    ...new Set(
+      items.map((w) => w.data.parent).filter((id): id is string => !!id),
+    ),
+  ];
+}
+export function descendants(items: Work[], id: string): Work[] {
+  return items
+    .filter((w) => w.data.parent === id)
+    .flatMap((w) => [w, ...descendants(items, w.id)]);
+}
+export const releaseDate = (w: Work) => w.data.published ?? w.data.created;
+export const formatDate = (date: Date) =>
+  date.toLocaleDateString("ru-RU", { timeZone: "UTC", dateStyle: "long" });
+export function chronological<T extends Work>(items: T[], newest = false) {
+  return [...items].sort((a, b) => {
+    const x = releaseDate(a),
+      y = releaseDate(b);
+    if (!x || !y) return Number(!!y) - Number(!!x) || a.id.localeCompare(b.id);
+    return (
+      (x.getTime() - y.getTime()) * (newest ? -1 : 1) ||
+      a.id.localeCompare(b.id)
+    );
+  });
+}
+export function timeline(items: Work[]) {
+  const groups = new Map<string, Work[]>();
+  for (const w of chronological(items)) {
+    const year = releaseDate(w)?.getUTCFullYear().toString() ?? "Без даты";
+    if (!groups.has(year)) groups.set(year, []);
+    groups.get(year)!.push(w);
+  }
+  return groups;
 }

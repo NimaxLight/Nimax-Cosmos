@@ -4,7 +4,9 @@ summary: Музыкальное произведение.
 type: creative-work
 categories: [music]
 tags: [музыка]
-position: [821, 254]
+position: [282, 267]
+mobilePosition: [275, 406]
+parent: music-path
 demo: true
 featured: true
 cover: lesson.svg

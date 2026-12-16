@@ -418,3 +418,28 @@ html.paused body:after {
     transition: none !important;
   }
 }
+
+/* Keep the viewport and controls anchored while changing constellation levels. */
+.map-heading { position:relative; }
+.map-heading .map-back {
+  position:absolute;
+  top:-1.3em;
+  left:0;
+  font-size:14px;
+}
+.map-heading .map-list { flex-shrink:0; }
+#flight { transform-origin:0 0; transform-box:view-box; }
+main[aria-busy="true"] .atlas { pointer-events:none; }
+.exploring .map-heading h1,
+.exploring .star text,
+.exploring .flare,
+.exploring .edge line:first-child,
+.atlas.arriving aside > div:not([hidden]) { animation:none; }
+@media (max-width:660px) {
+  .map-heading { flex-direction:column; align-items:flex-start; gap:0; }
+  .map-heading h1 { font-size:clamp(23px,6.6vw,32px); margin-block:14px 8px; }
+  .map-heading .map-back {font-size:12px; top:-1.2em;}
+}
+
+#flight .star text { transition:opacity var(--micro) ease; }
+#flight.departing .star text { animation:none; opacity:0; }

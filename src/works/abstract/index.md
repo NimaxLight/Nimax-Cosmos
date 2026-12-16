@@ -5,6 +5,7 @@ type: creative-work
 categories: [music]
 tags: [эксперимент]
 position: [632, 137]
+draft: true
 demo: true
 related:
   - id: desperation

@@ -3,7 +3,18 @@ import Layout from "../../Layout.astro";
 import Card from "../../Card.astro";
 import Media from "../../media/Media.astro";
 import { catalog, url } from "../../data";
-import { types, statuses, categories, relations } from "../../model";
+import {
+  types,
+  statuses,
+  categories,
+  relations,
+  levelItems,
+  descendants,
+  timeline,
+  releaseDate,
+  formatDate,
+  mapPath,
+} from "../../model";
 import { render } from "astro:content";
 export async function getStaticPaths() {
   const items = await catalog();
@@ -11,6 +22,8 @@ export async function getStaticPaths() {
     params: { slug: item.id },
     props: {
       item,
+      children: levelItems(items, item.id),
+      archive: item.data.timeline ? descendants(items, item.id) : [],
       related: items.filter(
         (other) =>
           item.data.related.some((r) => r.id === other.id) ||
@@ -19,9 +32,14 @@ export async function getStaticPaths() {
     },
   }));
 }
-const { item, related } = Astro.props;
+const { item, related, children, archive } = Astro.props;
 const { Content } = await render(item);
 const d = item.data;
+const dates = {
+  created: "Создание",
+  published: "Публикация",
+  updated: "Обновление",
+} as const;
 ---
 
 <Layout title={d.title} description={d.summary}>
@@ -38,7 +56,28 @@ const d = item.data;
         <small>#{t}</small>
       ))}
     </div>
-    <p class="lead">{d.summary}</p>
+    {Object.entries(dates).map(([field, label]) => {
+      const date = d[field as keyof typeof dates];
+      return (
+        date && (
+          <div class="note">
+            {label} ·{" "}
+            <time datetime={date.toISOString()}>{formatDate(date)}</time>
+          </div>
+        )
+      );
+    })}
+    {d.summary && <p class="lead">{d.summary}</p>}
+    {(children.length > 0 || d.parent) && (
+      <div class="row map-links">
+        {children.length > 0 && (
+          <a class="btn primary" href={url(mapPath(item.id))}>
+            Открыть созвездие ↗
+          </a>
+        )}
+        {d.parent && <a href={url(mapPath(d.parent))}>На карту раздела</a>}
+      </div>
+    )}
     {d.cover && d.showCoverInArticle && (
       <img class="cover" src={url(d.cover)} alt="" />
     )}
@@ -46,6 +85,32 @@ const d = item.data;
       <p class="note">Предварительная запись. Описание и связи уточняются.</p>
     )}
     <Content />
+    {children.length > 0 && (
+      <section class="chronicle">
+        <h2>{d.timeline ? "Хронология" : "В этом созвездии"}</h2>
+        {[...(d.timeline ? timeline(archive) : new Map([["", children]]))].map(
+          ([year, entries]) => (
+            <div>
+              {year && <h3>{year}</h3>}
+              {entries.map((w) => {
+                const date = releaseDate(w);
+                return (
+                  <a href={url("works/" + w.id + "/")}>
+                    <span>{w.data.title}</span>
+                    {date && (
+                      <time datetime={date.toISOString()}>
+                        {formatDate(date)}
+                      </time>
+                    )}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                );
+              })}
+            </div>
+          ),
+        )}
+      </section>
+    )}
     {d.links.map((l) => (
       <p>
         <a href={l.url}>{l.title} ↗</a>
