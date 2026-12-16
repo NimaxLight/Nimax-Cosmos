@@ -32,6 +32,7 @@ export const relations = {
 export const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 const label = z.string().trim().min(1);
 const date = z.coerce.date().optional();
+const imagePath = z.string().regex(/^[\w-]+(?:\/[\w-]+)*\.(svg|png|jpe?g|webp|avif)$/);
 export const schema = z.strictObject({
   title: label,
   parent: slug.optional(),
@@ -53,11 +54,14 @@ export const schema = z.strictObject({
   featured: z.boolean().default(false),
   draft: z.boolean().default(false),
   demo: z.boolean().default(false),
-  cover: z
-    .string()
-    .regex(/^[\w-]+(?:\/[\w-]+)*\.(svg|png|jpe?g|webp|avif)$/)
-    .optional(),
+  cover: imagePath.optional(),
+  coverBackground: imagePath.optional(),
   showCoverInArticle: z.boolean().default(true),
+  coverMode: z.enum(["contain", "cover", "album"]).default("contain"),
+  coverBlur: z.number().min(0).max(40).optional(),
+  coverPosition: z
+    .enum(["top", "center", "bottom", "left", "right"])
+    .default("center"),
   links: z
     .array(z.object({ title: label, url: z.url({ protocol: /^https?$/ }) }))
     .default([]),
@@ -74,7 +78,10 @@ export const schema = z.strictObject({
   position: z
     .tuple([z.number().min(30).max(970), z.number().min(30).max(495)])
     .optional(),
-});
+}).refine(
+  d => !d.coverBackground || (d.cover && d.coverMode === "album"),
+  { path: ["coverBackground"], message: "Для отдельного фона нужны cover и coverMode: album" },
+);
 export type Work = { id: string; data: z.infer<typeof schema> };
 export function visible<T extends Work>(items: T[]) {
   const ids = new Set<string>();

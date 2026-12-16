@@ -1,5 +1,4 @@
-import { readFileSync } from "node:fs";
-import { parse } from "yaml";
+import { items } from "../scripts/check.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -35,6 +34,26 @@ test("article cover visibility", () => {
   assert.equal(data.showCoverInArticle, false);
   assert.equal(data.cover, "translate.svg");
   assert.throws(() => work("x", { showCoverInArticle: "false" }));
+});
+test("card cover modes, alignment and blur", () => {
+  assert.equal(work("x").data.coverMode, "contain");
+  const album = work("x", {
+    coverMode: "album",
+    coverBlur: 12,
+    coverPosition: "bottom",
+  });
+  assert.equal(album.data.coverBlur, 12);
+  assert.throws(() => work("x", { coverBlur: -1 }));
+  assert.throws(() => work("x", { coverBlur: 41 }));
+  assert.throws(() => work("x", { coverMode: "stretch" }));
+  assert.throws(() => work("x", { coverPosition: "unknown" }));
+});
+test("separate background requires a local image and an album cover", () => {
+  const fields = { cover: "art.webp", coverMode: "album", coverBackground: "media/back.webp" };
+  assert.equal(work("x", fields).data.coverBackground, fields.coverBackground);
+  assert.throws(() => work("x", { ...fields, cover: undefined }));
+  assert.throws(() => work("x", { ...fields, coverMode: "cover" }));
+  assert.throws(() => work("x", { ...fields, coverBackground: "../back.webp" }));
 });
 test("duplicate", () => assert.throws(() => visible([b, b])));
 test("missing and self references", () => {
@@ -142,11 +161,7 @@ test("EP map follows the branches in track metadata", () => {
     "time-to-forget",
     "backward-time",
   ];
-  const works = ids.map((id) => {
-    const md = readFileSync("src/works/" + id + "/index.md", "utf8");
-    return work(id, { ...parse(md.split(/^---\s*$/m)[1]), draft: false });
-  });
-  const { nodes, edges } = graph(works, "time-has-passed");
+  const { nodes, edges } = graph(items, "time-has-passed");
   assert.deepEqual(
     nodes.map((n) => n.id),
     ids.slice(2),

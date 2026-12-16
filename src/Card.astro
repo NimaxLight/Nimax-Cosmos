@@ -24,9 +24,24 @@ const seed = Array.from(id).reduce(
   data-categories={d.categories.join(" ")}
   data-status={d.status}
 >
-  <div class="art">
+  <div
+    class="art"
+    data-mode={d.cover && d.coverMode}
+    style={
+      d.cover && {
+        "--cover-blur":
+          (d.coverBlur ?? (d.coverMode === "album" ? 16 : 0)) + "px",
+        "--cover-position": d.coverPosition,
+      }
+    }
+  >
     {d.cover ? (
-      <img src={url(d.cover)} alt="" />
+      <>
+        <img class="art-image" src={url(d.coverBackground ?? d.cover)} alt="" decoding="async" />
+        {d.coverMode === "album" && (
+          <img class="art-album" src={url(d.cover)} alt="" decoding="async" />
+        )}
+      </>
     ) : (
       <svg
         class="orbit"

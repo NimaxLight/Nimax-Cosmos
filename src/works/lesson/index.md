@@ -4,8 +4,8 @@ summary: Музыкальное произведение.
 type: creative-work
 categories: [music]
 tags: [музыка]
-position: [282, 267]
-mobilePosition: [275, 406]
+position: [142, 378]
+mobilePosition: [98, 408]
 parent: music-path
 demo: true
 featured: true

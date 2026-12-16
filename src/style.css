@@ -336,6 +336,8 @@ small {
     border-color var(--ease);
 }
 .art {
+  overflow: hidden;
+  container-type: inline-size;
   aspect-ratio: 2.18;
   position: relative;
   display: grid;
@@ -344,11 +346,35 @@ small {
     radial-gradient(ellipse, #543a92, transparent 65%), url("./stars.svg"),
     #14112b;
 }
-.art img {
+.art-image {
   width: 100%;
   height: 100%;
   object-fit: contain;
   position: absolute;
+  object-position: var(--cover-position);
+  filter: blur(var(--cover-blur));
+}
+.art:is([data-mode="cover"], [data-mode="album"]) .art-image {
+  object-fit: cover;
+  width: calc(100% + 3 * var(--cover-blur));
+  height: calc(100% + 3 * var(--cover-blur));
+}
+.art[data-mode="album"] .art-image {
+  opacity: .8;
+}
+.art-album {
+  position: absolute;
+  right: 6%;
+  height: 86%;
+  max-width: 88%;
+  object-fit: contain;
+  border-radius: 2cqw;
+  box-shadow: 0 1.5cqw 5cqw #09051277, 0 0 0 1px #ffffff38;
+}
+.art[data-mode="album"] span {
+  left: 4cqw;
+  font-size: clamp(11px,3.55cqw,14px);
+  max-width: 50%;
 }
 
 .art span,

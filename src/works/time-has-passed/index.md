@@ -2,14 +2,43 @@
 title: "Time Has Passed"
 type: creative-work
 categories: [music]
-position: [872, 258]
-mobilePosition: [455, 406]
+position: [872, 283]
+mobilePosition: [325, 623]
 parent: music-path
-draft: true
+related:
+  - id: the-last-word
+summary: "Концептуальный EP о прошлом, ностальгии и двух возможных путях — отпустить прошлое или остаться в нём."
+tags: ["EP", "авторские композиции", "ностальгия"]
+published: 2017-06-26
+cover: media/music/time-has-passed.webp
+coverMode: album
+links:
+  - title: "Bandcamp"
+    url: "https://nimax.bandcamp.com/album/time-has-passed"
 ---
 
-<p class="editorial">Time Has Passed — концептуальный EP с двумя концовками. После Ghosts of the Past и The Illusion of the Past путь раздваивается.</p>
+<div class="editorial">
+  <p>Мне давно хотелось написать не просто отдельное произведение, а несколько композиций, объединённых общей идеей. Так появился Time Has Passed — мой первый EP. Все работы над альбомом велись параллельно, а не по порядку.</p>
+  <p>Альбом косвенно связан с The Last Word и моими тогдашними переживаниями. После событий, изменивших мои представления о важном для меня человеке, я много размышлял о прошлом и ностальгии. В результате получился своеобразный музыкальный путь, у которого было две концовки.</p>
+</div>
 
-**Time to Forget** — отпустить прошлое и двигаться вперёд.
+<blockquote class="editorial"><p>Turn around. Look what you went through ... What you had to give up what you've been through.. You can't forget? What would be the value of the past had not, why would it not taught you, know.. To live forever - it is impossible. Sooner or later the time will come... Time to forget.</p></blockquote>
 
-**Backward Time** — продолжить жить прошлым.
+*Первоначальное описание EP (2017).*
+
+## Две концовки
+
+Ghosts of the Past знакомит с образами прошлого, The Illusion of the Past ставит под сомнение его идеализацию. После этого путь раздваивается:
+
+- **Time to Forget** — отпустить прошлое и двигаться вперёд.
+- **Backward Time** — альтернативная концовка, решение продолжить жить прошлым.
+
+Вложенное созвездие альбома повторяет эту структуру. Все четыре композиции были опубликованы 26 июня 2017 года.
+
+## Взгляд спустя годы
+
+<div class="editorial">
+  <p>Сейчас я бы сформулировал главную идею альбома немного иначе. Забывать прошлое нельзя: оно сформировало нас такими, какие мы есть. Но нельзя и жить им, держаться за мысль, что всё хорошее уже осталось позади и ничего хорошего впереди не будет.</p>
+  <p>Прошлое важно принять и отпустить, чтобы жить настоящим и будущим. Иначе в прошлом можно потерять самого себя.</p>
+  <p>Мне нравится, что даже тогда я старался рассматривать одну ситуацию с разных сторон. Альбом по-прежнему неплохо звучит, хотя сегодня я, наверное, смог бы воплотить эту идею лучше.</p>
+</div>
