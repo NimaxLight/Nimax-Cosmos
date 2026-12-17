@@ -149,6 +149,41 @@ aside > div:not([hidden]) {
 .intro .row {
   --index: 3;
 }
+/* Первый вход в этой вкладке. Фон виден с первого кадра. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .welcome {
+    --start: 240ms;
+    --featured: calc(var(--start) + 12 * var(--step));
+  }
+  .welcome header {
+    animation: appear var(--panel-time) var(--curve) var(--start) backwards;
+  }
+  .welcome :is(.brand, .bar button) {
+    animation: appear var(--enter) var(--curve) calc(var(--start) + 2 * var(--step)) backwards;
+  }
+  @media (min-width: 821px) {
+    .welcome nav a:not([aria-current]) {
+      animation: rise var(--enter) var(--curve)
+        calc(var(--start) + 2 * var(--order) * var(--step)) backwards;
+      --lift: 5px;
+    }
+  }
+  .welcome .planet {
+    animation: appear var(--sky) var(--curve) calc(var(--start) + var(--step)) backwards;
+  }
+  .welcome .intro > * {
+    animation-delay: calc(var(--start) + (3 + 2 * var(--index, 0)) * var(--step));
+  }
+  .welcome .intro h1 span {
+    animation: appear var(--enter) var(--curve) calc(var(--start) + 6 * var(--step)) backwards;
+  }
+  .welcome .hero + section > *, .welcome footer {
+    animation: rise var(--enter) var(--curve) var(--featured) backwards;
+  }
+  .welcome .hero + section .cards, .welcome footer {
+    animation-delay: calc(var(--featured) + 2 * var(--step));
+  }
+}
 button,
 .btn,
 .card,

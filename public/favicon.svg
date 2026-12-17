@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="#b48bff" stroke-width="2.4"/><ellipse cx="24" cy="24" rx="25" ry="7" transform="rotate(-34 24 24)" stroke="#b48bff" stroke-width="2.4"/><path fill="#b48bff" d="M37 0Q38 7 44 7Q38 8 37 14Q36 8 30 7Q36 7 37 0"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <style>
+    svg { color: #7942bf; fill: #582989 }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #c19aff; fill: #fff1d9 }
+    }
+  </style>
+  <path fill="currentColor" d="M37 12C25 2 9 14 10 26C11 44 40 44 38 24L36 16C47 22 42 42 25 43C3 44-1 16 17 7C26 2 36 5 37 12Z"/>
+  <path transform="rotate(-32 24 24)" fill="none" stroke="currentColor" stroke-width="2.6"
+    d="M7 19C-9 24 3 33 24 33S57 24 41 19"/>
+  <path d="M24 12Q25 22 34 23Q25 24 24 32Q23 24 14 23Q23 22 24 12"/>
+</svg>

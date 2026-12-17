@@ -1,43 +1,346 @@
 ---
 import Layout from "../Layout.astro";
-import { author as a } from "../profile";
+import { author as a, resume as r } from "../profile";
 import { url, catalog } from "../data";
+
+const works = await catalog();
+const cases = works.filter((w) =>
+  w.data.type === "case-study" && w.data.categories.includes("professional")
+);
+const projectIds = ["translate", "pawchive", "server", "search", "optimum"];
+const projects = projectIds.flatMap((id) => {
+  const work = works.find((w) => w.id === id);
+  return work ? [work] : [];
+});
 ---
 
-<Layout title="Резюме">
-  <article class="reader">
-    <div class="eyebrow">Резюме · {a.english}</div>
-    <h1>
-      {a.name} · {a.alias}
-    </h1>
-    <p class="lead">{a.focus}</p>
-    {a.pdf && (
-      <a download href={url(a.pdf)}>
-        Скачать PDF
-      </a>
-    )}
-    <h2>Проекты и исследования</h2>
-    {(await catalog())
-      .filter((w) =>
-        w.data.categories.some((c) =>
-          ["software", "architecture", "infra"].includes(c),
-        ),
-      )
-      .map((w) => (
-        <p>
-          <a href={url("works/" + w.id + "/")}>{w.data.title}</a> —{" "}
-          {w.data.summary}
-        </p>
-      ))}
-    <h2>Профессиональный опыт</h2>
-    <p>{a.experience || "Сведения пока не добавлены."}</p>
-    <h2>Образование</h2>
-    <p>{a.education || "Сведения пока не добавлены."}</p>
-    <h2>Контакты</h2>
-    {a.contacts.length ? (
-      a.contacts.map((l) => <a href={l.url}>{l.title}</a>)
-    ) : (
-      <p>Публичные контакты пока не указаны.</p>
-    )}
+<Layout title="Резюме" description={r.profile}>
+  <article class="resume-page">
+    <div class="resume-head">
+      <div>
+        <h1>{a.name}</h1>
+        <p class="resume-role">{r.role}</p>
+        <p class="resume-qualification">{r.qualification} · L1 / L2</p>
+        <div class="resume-contact">
+          {a.contacts.map((l) => <a href={l.url}>{l.title}</a>)}
+        </div>
+      </div>
+      <div class="resume-actions">
+        {a.pdf && <a class="btn primary" download href={url(a.pdf)}>Скачать PDF</a>}
+        <button id="resume-print" type="button" class="btn" hidden>Печать / сохранить PDF</button>
+        <a class="btn" href={url("about/")}>Обо мне ↗</a>
+      </div>
+    </div>
+
+    <section class="resume-section" data-reveal aria-labelledby="profile-title">
+      <h2 id="profile-title">Профессиональный профиль</h2>
+      <p class="resume-profile">{r.profile}</p>
+    </section>
+
+    <div class="resume-columns">
+      <div class="resume-main">
+        <section class="resume-section" data-reveal aria-labelledby="experience-title">
+          <h2 id="experience-title">Опыт работы</h2>
+          <div class="resume-timeline">
+            {r.experience.map((job) => (
+              <div class="resume-job" data-reveal>
+                <p class="resume-period">{job.period}</p>
+                <h3>{job.company}</h3>
+                <p class="resume-job-role">{job.role}</p>
+                <ul>
+                  {job.duties.map((duty) => <li>{duty}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {cases.length > 0 && (
+          <section class="resume-section" aria-labelledby="cases-title">
+            <h2 id="cases-title">Практические кейсы</h2>
+            <div class="resume-work-list">
+              {cases.map((w) => (
+                <a class="resume-work" data-reveal href={url("works/" + w.id + "/")}>
+                  <span>{w.data.title} <span aria-hidden="true">↗</span></span>
+                  {w.data.summary && <p>{w.data.summary}</p>}
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {projects.length > 0 && (
+          <section class="resume-section resume-projects" aria-labelledby="projects-title">
+            <h2 id="projects-title">Самостоятельные проекты и исследования</h2>
+            <p class="resume-note">{r.practice}</p>
+            <div class="resume-work-list">
+              {projects.map((w) => (
+                <a class="resume-work" data-reveal href={url("works/" + w.id + "/")}>
+                  <span>{w.data.title} <span aria-hidden="true">↗</span></span>
+                  {w.data.summary && <p>{w.data.summary}</p>}
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <aside class="resume-side" aria-label="Компетенции и образование">
+        <section class="resume-section" data-reveal aria-labelledby="skills-title">
+          <h2 id="skills-title">Компетенции</h2>
+          <div class="resume-skills">
+            {r.skills.map((skill) => (
+              <div class="resume-skill" data-reveal>
+                <h3>{skill.title}</h3>
+                <p>{skill.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="resume-section" aria-labelledby="education-title">
+          <h2 id="education-title">Образование</h2>
+          <p class="resume-period">{r.education.year} · {r.education.level}</p>
+          <h3>{r.education.institution}</h3>
+          <p>{r.education.specialty}</p>
+          <p class="resume-note">{r.education.qualification}</p>
+        </section>
+
+        <section class="resume-section" aria-labelledby="languages-title">
+          <h2 id="languages-title">Языки</h2>
+          <dl class="resume-languages">
+            {r.languages.map((language) => (
+              <div>
+                <dt>{language.title}</dt>
+                <dd>{language.level}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </aside>
+    </div>
   </article>
 </Layout>
+
+<script>
+  const printButton = document.querySelector<HTMLButtonElement>("#resume-print");
+  if (printButton) {
+    printButton.hidden = false;
+    printButton.addEventListener("click", () => window.print());
+  }
+</script>
+
+<style>
+  .resume-page {
+    max-width: 1080px;
+    margin: 0 auto clamp(35px, 6vw, 75px);
+    overflow-wrap: anywhere;
+  }
+  .resume-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--line);
+  }
+  .resume-head h1 {
+    margin: 0 0 12px;
+    font-size: clamp(32px, 4vw, 53px);
+  }
+  .resume-role {
+    font-size: clamp(19px, 2vw, 25px);
+    margin: 0 0 4px;
+    font-weight: 650;
+    color: var(--accent);
+  }
+  .resume-qualification, .resume-note, .resume-period {
+    color: var(--muted);
+  }
+  .resume-qualification { margin: 0 0 15px; }
+  .resume-contact a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  .resume-actions .btn { width: auto; height: auto; border-radius: 13px; font-size: .85rem; }
+  .resume-section {
+    margin-top: clamp(28px, 3.5vw, 44px);
+  }
+  .resume-section h2 {
+    display: block;
+    font-size: clamp(23px, 2.4vw, 30px);
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .resume-profile {
+    max-width: 82ch;
+    margin: 0;
+    font-size: clamp(16px, 1.4vw, 18px);
+    line-height: 1.8;
+  }
+  .resume-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: clamp(36px, 5vw, 66px);
+  }
+  .resume-main, .resume-side { min-width: 0; }
+  .resume-timeline {
+    padding-inline-start: 22px;
+    border-inline-start: 1px solid var(--line);
+  }
+  .resume-job {
+    position: relative;
+    margin: 0 0 30px;
+  }
+  .resume-job:last-child { margin-bottom: 0; }
+  .resume-job::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    inset-inline-start: -27px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 14px var(--glow);
+  }
+  .resume-period {
+    font-size: .85rem;
+    margin: 0 0 8px;
+  }
+  .resume-job h3, .resume-side h3 {
+    font-size: 1.13rem;
+    line-height: 1.35;
+    margin: 0;
+  }
+  .resume-job-role { margin: 5px 0 12px; font-weight: 650; }
+  .resume-job ul { margin: 0; padding-inline-start: 20px; }
+  .resume-job li { margin-block: 7px; }
+  .resume-skills {
+    display: grid;
+    gap: 12px;
+  }
+  .resume-skill {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--veil);
+  }
+  .resume-skill p, .resume-side p, .resume-work p {
+    margin: 8px 0 0;
+    font-size: .93rem;
+    line-height: 1.65;
+  }
+  .resume-languages { margin: 0; }
+  .resume-languages div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 16px; margin-bottom: 12px; }
+  .resume-languages dd { margin: 0; color: var(--muted); }
+  .resume-work-list { display: grid; gap: 10px; }
+  .resume-work {
+    display: block;
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--veil);
+  }
+  .resume-work:hover { border-color: var(--accent); }
+  .resume-work > span { color: var(--accent); font-weight: 650; }
+  .resume-work p { color: var(--muted); }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .resume-head > div:first-child > *,
+    .resume-actions,
+    .resume-section.entered:has([data-reveal]) > :is(h2, p),
+    [data-reveal].entered:not(section) {
+      animation: rise var(--enter) var(--curve) calc(var(--index, 0) * var(--step)) backwards;
+    }
+    .resume-role { --index: 1; }
+    .resume-qualification { --index: 2; }
+    .resume-contact, .resume-actions { --index: 3; }
+    .resume-section.initial { --index: 5; }
+    .resume-section.initial[aria-labelledby="profile-title"] { --index: 4; }
+    .resume-section.entered:has([data-reveal]) { animation: none; }
+    .resume-job, .resume-work, .resume-skill { --index: 1; }
+    .resume-skill:nth-child(even), .resume-work:nth-child(even) { --index: 2; }
+    .resume-columns [data-reveal].initial:not(section) { --index: 6; }
+    .resume-columns .resume-skill.initial:nth-child(even) { --index: 7; }
+    .resume-job.entered::before {
+      animation: mark-period 650ms var(--curve) calc(var(--index) * var(--step)) backwards;
+    }
+    .resume-work {
+      transition: border-color var(--ease), background-color var(--ease);
+    }
+    .resume-work span[aria-hidden] {
+      display: inline-block;
+      transition: translate var(--ease);
+    }
+    .resume-work:is(:hover, :focus-visible) span[aria-hidden] {
+      translate: 3px -3px;
+    }
+    @keyframes mark-period {
+      from { scale: .4; }
+      45% { scale: 1.25; box-shadow: 0 0 12px var(--accent); }
+    }
+  }
+  @media (max-width: 800px) {
+    .resume-head { flex-direction: column; }
+    .resume-actions { justify-content: flex-start; }
+    .resume-columns { display: flex; flex-direction: column; gap: 0; }
+  }
+  @media (max-width: 420px) {
+    .resume-actions { width: 100%; }
+    .resume-actions .btn { flex: 1 1 100%; }
+  }
+
+  @media print {
+    .resume-page {
+      max-width: none;
+      margin: 0;
+      font: 10pt/1.45 Arial, sans-serif;
+      color: #222;
+    }
+    .resume-head { padding-bottom: 10pt; }
+    .resume-head h1 { font-size: 22pt; }
+    .resume-role { font-size: 13pt; }
+    .resume-section { margin-top: 14pt; }
+    .resume-section h2 { font-size: 14pt; margin-bottom: 8pt; padding-bottom: 4pt; break-after: avoid; }
+    .resume-columns { display: block; }
+    .resume-job, .resume-skill, .resume-work { break-inside: avoid; }
+    .resume-skill, .resume-work { padding: 7pt; background: none; }
+    .resume-job { margin-bottom: 12pt; }
+    .resume-job h3, .resume-side h3 { font-size: 11pt; }
+    .resume-job li { margin-block: 3pt; }
+    .resume-profile, .resume-note, .resume-side p, .resume-work p { font-size: 10pt; line-height: 1.45; }
+    .resume-actions { display: none; }
+  }
+</style>
+
+<style is:global>
+  @media print {
+    html:has(.resume-page) {
+      color-scheme: light;
+      --text: #222;
+      --muted: #444;
+      --accent: #35204d;
+      --line: #bbb;
+      --veil: transparent;
+      --bg: white;
+      --glow: transparent;
+    }
+    body:has(.resume-page) { background: white; }
+    body:has(.resume-page)::before,
+    body:has(.resume-page) > header,
+    body:has(.resume-page) > footer,
+    body:has(.resume-page) > .skip { display: none !important; }
+    body:has(.resume-page) > div { overflow: visible !important; }
+    body:has(.resume-page) main.wrap { width: 100%; min-height: 0; padding: 0; }
+    .resume-page * { animation: none !important; transition: none !important; }
+    .resume-page section { opacity: 1 !important; transform: none !important; }
+  }
+</style>

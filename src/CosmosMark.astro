@@ -1,0 +1,41 @@
+<svg class="cosmos-mark" width="42" height="42" viewBox="160 96 332 332" aria-hidden="true">
+  <defs>
+    <linearGradient id="cosmos-ribbon" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="var(--violet)" />
+      <stop offset=".55" stop-color="var(--accent)" />
+      <stop offset="1" stop-color="var(--rose)" />
+    </linearGradient>
+    <radialGradient id="cosmos-halo">
+      <stop stop-color="var(--accent)" stop-opacity=".65" />
+      <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <circle cx="326" cy="260" r="95" fill="url(#cosmos-halo)" />
+  <path fill="url(#cosmos-ribbon)" d="M410 186 C407 186 398 174 385 166 C363 151 339 150 313 159
+    C272 171 240 204 229 238 C214 282 237 326 276 350 C316 375 369 371 400 337
+    C425 310 434 279 422 244 C418 231 411 218 407.8 209 Q404 200 413 205
+    C436 216 447 240 445 270 C442 331 395 383 328 386 C259 390 207 345 203.5 281
+    C199 217 241 159 298 142 C347 127 395 140 411 180 Q414 188 410 186Z" />
+  <path transform="rotate(-32 326 260)" fill="none" stroke="var(--accent)" stroke-width="10"
+    d="M214 224 Q143 234 143 260 A183 64 0 0 0 509 260 Q509 232 439 221" />
+  <path fill="var(--core)" d="M326 184 C329 228 337 249 396 255 C337 261 329 281 326 316
+    C323 281 315 261 256 255 C315 249 323 228 326 184Z" />
+  <circle cx="476" cy="151" r="13" fill="var(--rose)" />
+</svg>
+
+<style>
+  .cosmos-mark {
+    --violet: #9253e6;
+    --rose: #ffccef;
+    --core: #fff6dd;
+    flex: none;
+  }
+  :global([data-theme="light"]) .cosmos-mark {
+    --violet: #492685;
+    --rose: #b04d91;
+    --core: #582989;
+  }
+  @media (max-width: 820px) {
+    .cosmos-mark { width: 34px; height: 34px; }
+  }
+</style>

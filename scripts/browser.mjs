@@ -86,6 +86,13 @@ try {
           ),
           route + " overflow",
         );
+        if (route === "") {
+          assert.equal(await $("html.welcome").count(), 1);
+          await page.waitForSelector("html:not(.welcome)");
+          await page.reload();
+          assert.equal(await $("html.welcome").count(), 0);
+          await page.evaluate(() => document.fonts.ready);
+        }
         await page.screenshot({
           fullPage: true,
           animations: "disabled",

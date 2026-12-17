@@ -6,6 +6,7 @@ import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "./style.css";
 import "./motion.css";
 import Icon from "./Icon.astro";
+import CosmosMark from "./CosmosMark.astro";
 import { url } from "./data";
 import { author } from "./profile";
 const { title, description = author.intro } = Astro.props;
@@ -20,13 +21,13 @@ const path = Astro.url.pathname.slice(url().length);
 ---
 
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-home={path === "" ? "" : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} — Nimax Cosmos</title>
     <meta name="description" content={description} />
-    <link rel="icon" href={url("favicon.svg")} />
+    <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
     {title === "404" ? (
       <meta name="robots" content="noindex" />
     ) : (
@@ -45,6 +46,24 @@ const path = Astro.url.pathname.slice(url().length);
       }
       theme();
       const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      try {
+        const key = "nimax-cosmos:visited";
+        const firstVisit = !sessionStorage.getItem(key);
+        sessionStorage.setItem(key, "1");
+        if (
+          firstVisit && root.hasAttribute("data-home") &&
+          performance.getEntriesByType("navigation")[0]?.type === "navigate" &&
+          !location.hash && !reduced.matches && root.dataset.motion !== "off"
+        ) {
+          root.classList.add("welcome");
+          const skipWelcome = () => root.classList.remove("welcome");
+          document.addEventListener("focusin", skipWelcome, { once: true });
+          window.addEventListener("pagehide", skipWelcome, { once: true });
+          document.addEventListener("DOMContentLoaded", () => {
+            document.querySelector("footer").addEventListener("animationend", skipWelcome, { once: true });
+          });
+        }
+      } catch {}
       function changeTheme() {
         if (
           !document.startViewTransition ||
@@ -114,7 +133,7 @@ const path = Astro.url.pathname.slice(url().length);
     <header>
       <div class="wrap bar">
         <a class="brand" href={url()}>
-          <img width="42" height="42" src={url("favicon.svg")} alt="" />
+          <CosmosMark />
           Nimax Cosmos
         </a>
         <button
@@ -126,8 +145,9 @@ const path = Astro.url.pathname.slice(url().length);
           <Icon name="menu" />
         </button>
         <nav id="nav">
-          {nav.map(([key, label]) => (
+          {nav.map(([key, label], index) => (
             <a
+              style={path === "" ? { "--order": index } : undefined}
               href={url(key)}
               aria-current={
                 (key ? path.startsWith(key) : !path) ? "page" : undefined
@@ -155,7 +175,7 @@ const path = Astro.url.pathname.slice(url().length);
     </footer>
     <script>
       const targets = document.querySelectorAll(
-        ".cards .card,main section:not(.hero),.planet,#map",
+        ".cards .card,main section:not(.hero),[data-reveal],.planet,#map",
       );
       if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver((entries) => {
@@ -177,6 +197,7 @@ const path = Astro.url.pathname.slice(url().length);
             t.getBoundingClientRect().top >= innerHeight
           )
             observer.observe(t);
+          else if (t.hasAttribute("data-reveal")) t.classList.add("entered", "initial");
           else if (t.matches(".card")) t.classList.add("entered");
         });
       }
