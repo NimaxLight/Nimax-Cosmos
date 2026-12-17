@@ -11,6 +11,7 @@ related:
 summary: "Вступление EP Time Has Passed: образы людей, оставшихся в прошлом."
 tags: ["Time Has Passed", "авторская композиция"]
 published: 2017-06-26
+dateOrder: 2
 cover: media/music/time-has-passed.webp
 coverMode: album
 coverBackground: media/music/ghosts-of-the-past-background.webp

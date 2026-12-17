@@ -2,6 +2,7 @@
 title: Abstract
 summary: Экспериментальная музыкальная работа.
 type: creative-work
+created: 2025-11-15
 categories: [music]
 tags: [эксперимент]
 position: [632, 137]

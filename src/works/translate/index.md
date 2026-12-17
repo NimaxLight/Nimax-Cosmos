@@ -2,6 +2,9 @@
 title: Optimum Translate
 summary: Веб-приложение для локального и онлайн-перевода, сравнения переводчиков, словарного поиска и контекстных примеров.
 type: project
+created: 2026-12-04
+published: 2026-12-04
+updated: 2026-12-05
 categories: [software, architecture]
 tags: [перевод, локальные модели, Python, FastAPI, Docker]
 status: active

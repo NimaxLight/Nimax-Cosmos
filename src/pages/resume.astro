@@ -4,6 +4,7 @@ import { author as a, resume as r } from "../profile";
 import { url, catalog } from "../data";
 
 const works = await catalog();
+const path = works.find((w) => w.id === "professional-path");
 const cases = works.filter((w) =>
   w.data.type === "case-study" && w.data.categories.includes("professional")
 );
@@ -35,6 +36,7 @@ const projects = projectIds.flatMap((id) => {
     <section class="resume-section" data-reveal aria-labelledby="profile-title">
       <h2 id="profile-title">Профессиональный профиль</h2>
       <p class="resume-profile">{r.profile}</p>
+      {path && <p><a href={url("works/" + path.id + "/")}>{path.data.title} ↗</a></p>}
     </section>
 
     <div class="resume-columns">
@@ -305,25 +307,35 @@ const projects = projectIds.flatMap((id) => {
       font: 10pt/1.45 Arial, sans-serif;
       color: #222;
     }
-    .resume-head { padding-bottom: 10pt; }
     .resume-head h1 { font-size: 22pt; }
     .resume-role { font-size: 13pt; }
-    .resume-section { margin-top: 14pt; }
-    .resume-section h2 { font-size: 14pt; margin-bottom: 8pt; padding-bottom: 4pt; break-after: avoid; }
+    .resume-section h2 { font-size: 14pt; margin-bottom: 5pt; padding-bottom: 4pt; break-after: avoid; }
     .resume-columns { display: block; }
     .resume-job, .resume-skill, .resume-work { break-inside: avoid; }
-    .resume-skill, .resume-work { padding: 7pt; background: none; }
+    .resume-skill, .resume-work { background: none; }
     .resume-job { margin-bottom: 12pt; }
     .resume-job h3, .resume-side h3 { font-size: 11pt; }
     .resume-job li { margin-block: 3pt; }
     .resume-profile, .resume-note, .resume-side p, .resume-work p { font-size: 10pt; line-height: 1.45; }
-    .resume-actions { display: none; }
+    .resume-actions, .resume-job::before, .resume-work [aria-hidden] { display: none; }
+    .resume-timeline { padding: 0; border: 0; }
+    .resume-page p, .resume-page li { line-height: 1.32; }
+    .resume-page p { margin-block: 4pt; }
+    .resume-section { margin-top: 10pt; }
+    .resume-head { padding-bottom: 5pt; }
+    .resume-head h1 { margin-bottom: 4pt; }
+    .resume-work-list, .resume-skills { display: block; }
+    .resume-work, .resume-skill { border: 0; padding: 3pt 0; }
+    .resume-work p, .resume-skill p { margin: 2pt 0; }
+    .resume-projects { break-before: page; margin-top: 0; }
+    .resume-side section { break-inside: avoid; }
   }
 </style>
 
 <style is:global>
   @media print {
-    html:has(.resume-page) {
+    @page { size: A4; margin: 12mm 14mm; }
+    html:root:has(.resume-page) {
       color-scheme: light;
       --text: #222;
       --muted: #444;
@@ -334,6 +346,7 @@ const projects = projectIds.flatMap((id) => {
       --glow: transparent;
     }
     body:has(.resume-page) { background: white; }
+    body:has(.resume-page)::after,
     body:has(.resume-page)::before,
     body:has(.resume-page) > header,
     body:has(.resume-page) > footer,

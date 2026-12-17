@@ -48,7 +48,7 @@ const featured = (await catalog()).filter((w) => w.data.featured);
       </div>
       <div class="cards">
         {featured.map((item) => (
-          <Card item={item} />
+          <Card item={item} priority />
         ))}
       </div>
       {featured.some((w) => w.data.demo) && (

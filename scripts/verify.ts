@@ -18,7 +18,15 @@ for (const path of [
   ...maps.map(mapPath),
   ...items.map((w) => "works/" + w.id + "/"),
 ]) {
-  assert.ok(read(path + "index.html").includes("<title>"));
+  const html = read(path + "index.html");
+  assert.ok(html.includes("<title>"));
+  const canonical = site + prefix + path;
+  assert.ok(html.includes('rel="canonical" href="' + canonical + '"'), path);
+  assert.ok(html.includes('property="og:url" content="' + canonical + '"'), path);
+  const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+  assert.ok(image && image.startsWith(site + prefix), path);
+  assert.ok(existsSync("dist/" + image.slice((site + prefix).length)), image);
+  assert.ok(html.includes('name="twitter:image" content="' + image + '"'), path);
   assert.ok(sitemap.includes(site + prefix + path + "<"), path);
 }
 assert.equal(globSync("dist/works/*/index.html").length, items.length);
@@ -39,6 +47,9 @@ for (const { id } of items) {
   assert.ok(catalog.includes(prefix + "works/" + id + "/"));
 }
 assert.ok(read("404.html").includes("noindex"));
+assert.ok(!sitemap.includes(prefix + "404"));
+assert.equal(globSync("dist/previews/*.jpg").length, items.filter(w => w.data.cover).length);
+assert.ok(read("resume/index.html").includes(prefix + "works/professional-path/"));
 for (const file of globSync("**/*.html", { cwd: "dist" })) {
   assert.doesNotMatch(read(file), /<iframe\b/i, file);
   for (const [, link] of read(file).matchAll(/(?:href|src)="(\/[^"]*)"/g)) {

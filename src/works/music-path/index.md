@@ -1,6 +1,7 @@
 ---
 title: "Мой музыкальный путь"
 type: article
+created: 2026-12-17
 categories: [music]
 position: [810, 212]
 mobilePosition: [212, 688]

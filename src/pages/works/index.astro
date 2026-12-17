@@ -10,7 +10,7 @@ const orders = [items, chronological(items), chronological(items, true)].map(
 );
 ---
 
-<Layout title="Материалы">
+<Layout title="Материалы" description="Каталог работ Максима Клещенко — проекты, исследования, технические кейсы и музыка. Поиск по темам и хронологии.">
   <div class="heading">
     <h1>Материалы</h1>
     <a href={url("constellation/")}>Открыть созвездие ↗</a>
@@ -44,6 +44,7 @@ const orders = [items, chronological(items), chronological(items, true)].map(
     <span id="count">{items.length}</span> из {items.length}{" "}
     {items.some((w) => w.data.demo) &&
       "· В каталоге есть предварительные записи"}
+    <span id="date-note" hidden> · Для неполных дат порядок внутри месяца или года условный.</span>
   </p>
   <div class="cards" data-orders={JSON.stringify(orders)}>
     {items.map((item) => (
@@ -73,6 +74,7 @@ const orders = [items, chronological(items), chronological(items, true)].map(
       current = sort;
     }
     let count = 0;
+    let partial = false;
     for (const card of document.querySelectorAll<HTMLElement>(".card")) {
       card.hidden =
         !card.dataset.search!.includes(
@@ -83,10 +85,15 @@ const orders = [items, chronological(items), chronological(items, true)].map(
             fields.get(k) &&
             !card.dataset[k]?.split(" ").includes(String(fields.get(k))),
         );
-      if (!card.hidden) count++;
+      if (!card.hidden) {
+        count++;
+        const date = card.querySelector("time")?.dateTime;
+        if (date && date.length < 10) partial = true;
+      }
     }
     document.querySelector("#count")!.textContent = String(count);
     empty.hidden = !!count;
+    document.querySelector<HTMLElement>("#date-note")!.hidden = sort === "0" || !partial;
   }
   form.oninput = filter;
   form.onsubmit = (e) => e.preventDefault();

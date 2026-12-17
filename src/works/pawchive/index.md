@@ -2,6 +2,9 @@
 title: Pawchive Downloader
 summary: Настольное приложение для загрузки доступных материалов из Pawchive и организации локальной библиотеки публикаций.
 type: project
+created: 2026-11-11
+published: 2026-11-12
+updated: 2026-11-13
 categories: [software]
 tags: [C#, .NET, Windows, автоматизация, архивы]
 status: completed

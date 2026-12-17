@@ -287,6 +287,14 @@ function swapLevel(doc: Document, deeper: boolean) {
   const saved = deeper ? undefined : views.get(level);
   document.title = doc.title;
   for (const selector of [
+    'link[rel="canonical"]', 'meta[name="description"]', 'meta[property="og:url"]',
+    'meta[property="og:title"]', 'meta[property="og:description"]',
+    'meta[name="twitter:title"]', 'meta[name="twitter:description"]',
+  ]) {
+    const source = doc.head.querySelector(selector);
+    if (source) document.head.querySelector(selector)?.replaceWith(source);
+  }
+  for (const selector of [
     ".map-heading h1",
     ".map-back",
     ".map-list",

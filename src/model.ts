@@ -31,7 +31,15 @@ export const relations = {
 };
 export const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 const label = z.string().trim().min(1);
-const date = z.coerce.date().optional();
+// Astro parses unquoted full dates as UTC midnight. scripts/check.ts validates
+// the original YAML strings before the build, including impossible calendar days.
+const fullDate = z.iso.date().refine(value => !value.startsWith("0000"));
+const date = z.union([
+  z.number().int().min(1000).max(9999).transform(String),
+  z.string().regex(/^(?!0000)\d{4}(?:-(?:0[1-9]|1[0-2]))?$/),
+  fullDate,
+  z.date().transform(value => value.toISOString().replace("T00:00:00.000Z", "")).pipe(fullDate),
+]).optional();
 const imagePath = z.string().regex(/^[\w-]+(?:\/[\w-]+)*\.(svg|png|jpe?g|webp|avif)$/);
 export const schema = z.strictObject({
   title: label,
@@ -50,6 +58,7 @@ export const schema = z.strictObject({
   status: z.enum(Object.keys(statuses) as [keyof typeof statuses]).optional(),
   created: date,
   published: date,
+  dateOrder: z.number().int().positive().optional(),
   updated: date,
   featured: z.boolean().default(false),
   draft: z.boolean().default(false),
@@ -171,15 +180,28 @@ export function descendants(items: Work[], id: string): Work[] {
     .flatMap((w) => [w, ...descendants(items, w.id)]);
 }
 export const releaseDate = (w: Work) => w.data.published ?? w.data.created;
-export const formatDate = (date: Date) =>
-  date.toLocaleDateString("ru-RU", { timeZone: "UTC", dateStyle: "long" });
+const months = [
+  "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
+  "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь",
+];
+const dayAndMonth = new Intl.DateTimeFormat("ru-RU", {
+  day: "numeric", month: "long", timeZone: "UTC",
+});
+export function formatDate(date: string) {
+  const [year, month, day] = date.split("-");
+  if (!month) return year + " год";
+  if (!day) return months[Number(month) - 1] + " " + year + " года";
+  return dayAndMonth.format(new Date(date + "T00:00:00Z")) + " " + year + " года";
+}
 export function chronological<T extends Work>(items: T[], newest = false) {
   return [...items].sort((a, b) => {
     const x = releaseDate(a),
       y = releaseDate(b);
     if (!x || !y) return Number(!!y) - Number(!!x) || a.id.localeCompare(b.id);
     return (
-      (x.getTime() - y.getTime()) * (newest ? -1 : 1) ||
+      // ISO prefixes sort before their details in ascending order, without inventing a day.
+      (x < y ? -1 : x > y ? 1 : 0) * (newest ? -1 : 1) ||
+      (a.data.dateOrder ?? Number.MAX_SAFE_INTEGER) - (b.data.dateOrder ?? Number.MAX_SAFE_INTEGER) ||
       a.id.localeCompare(b.id)
     );
   });
@@ -187,7 +209,7 @@ export function chronological<T extends Work>(items: T[], newest = false) {
 export function timeline(items: Work[]) {
   const groups = new Map<string, Work[]>();
   for (const w of chronological(items)) {
-    const year = releaseDate(w)?.getUTCFullYear().toString() ?? "Без даты";
+    const year = releaseDate(w)?.slice(0, 4) ?? "Без даты";
     if (!groups.has(year)) groups.set(year, []);
     groups.get(year)!.push(w);
   }

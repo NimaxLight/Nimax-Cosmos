@@ -10,6 +10,7 @@ related:
 summary: "Основная концовка EP Time Has Passed: возможность отпустить прошлое."
 tags: ["Time Has Passed", "авторская композиция"]
 published: 2017-06-26
+dateOrder: 4
 cover: media/music/time-has-passed.webp
 coverMode: album
 coverBackground: media/music/time-to-forget-background.webp

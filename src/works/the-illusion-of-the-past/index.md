@@ -12,6 +12,7 @@ related:
 summary: "Вторая часть Time Has Passed: сомнение в идеализированном прошлом."
 tags: ["Time Has Passed", "авторская композиция"]
 published: 2017-06-26
+dateOrder: 3
 cover: media/music/time-has-passed.webp
 coverMode: album
 coverBackground: media/music/the-illusion-of-the-past-background.webp

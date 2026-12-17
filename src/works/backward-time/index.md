@@ -1,5 +1,6 @@
 ---
-title: "Backward Time"
+title: "Backward Time (Bonus track)"
+starLabel: "Backward Time"
 type: creative-work
 categories: [music]
 position: [740, 430]
@@ -10,6 +11,7 @@ related:
 summary: "Бонусная композиция и альтернативная концовка Time Has Passed."
 tags: ["Time Has Passed", "авторская композиция"]
 published: 2017-06-26
+dateOrder: 5
 cover: media/music/time-has-passed.webp
 coverMode: album
 coverBackground: media/music/backward-time-background.webp

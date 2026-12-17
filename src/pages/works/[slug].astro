@@ -11,6 +11,7 @@ import {
   levelItems,
   descendants,
   timeline,
+  chronological,
   releaseDate,
   formatDate,
   mapPath,
@@ -33,6 +34,7 @@ export async function getStaticPaths() {
   }));
 }
 const { item, related, children, archive } = Astro.props;
+const chapter = children.some(w => w.data.dateOrder) ? chronological(children) : children;
 const { Content } = await render(item);
 const d = item.data;
 const dates = {
@@ -42,7 +44,7 @@ const dates = {
 } as const;
 ---
 
-<Layout title={d.title} description={d.summary}>
+<Layout title={d.title} description={d.summary ?? types[d.type] + " · " + d.title} article image={d.cover && "previews/" + item.id + ".jpg"}>
   <article class="reader">
     <a href={url("works/")}>← Все материалы</a>
     <h1>{d.title}</h1>
@@ -62,7 +64,7 @@ const dates = {
         date && (
           <div class="note">
             {label} ·{" "}
-            <time datetime={date.toISOString()}>{formatDate(date)}</time>
+            <time datetime={date}>{formatDate(date)}</time>
           </div>
         )
       );
@@ -85,10 +87,11 @@ const dates = {
       <p class="note">Предварительная запись. Описание и связи уточняются.</p>
     )}
     <Content />
+    {item.id === "professional-path" && <p><a href={url("resume/")}>Перейти к резюме ↗</a></p>}
     {children.length > 0 && (
       <section class="chronicle">
         <h2>{d.timeline ? "Хронология" : "В этом созвездии"}</h2>
-        {[...(d.timeline ? timeline(archive) : new Map([["", children]]))].map(
+        {[...(d.timeline ? timeline(archive) : new Map([["", chapter]]))].map(
           ([year, entries]) => (
             <div>
               {year && <h3>{year}</h3>}
@@ -98,7 +101,7 @@ const dates = {
                   <a href={url("works/" + w.id + "/")}>
                     <span>{w.data.title}</span>
                     {date && (
-                      <time datetime={date.toISOString()}>
+                      <time datetime={date}>
                         {formatDate(date)}
                       </time>
                     )}

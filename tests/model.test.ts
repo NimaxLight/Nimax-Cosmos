@@ -9,6 +9,8 @@ import {
   mapPath,
   descendants,
   chronological,
+  formatDate,
+  releaseDate,
   timeline,
 } from "../src/model.ts";
 const work = (id: string, fields = {}) => ({
@@ -174,4 +176,51 @@ test("EP map follows the branches in track metadata", () => {
       [ids[3], ids[5]],
     ],
   );
+});
+
+test("dateOrder keeps the track sequence in both directions", () => {
+  const published = "2017-06-26";
+  const list = [work("a", { published }), work("b", { published, dateOrder: 2 }),
+    work("c", { published, dateOrder: 1 }), work("d", { published })];
+  for (const newest of [false, true])
+    assert.deepEqual(chronological(list, newest).map(w => w.id), ["c", "b", "a", "d"]);
+  assert.throws(() => work("x", { dateOrder: -1 }));
+});
+
+test("calendar dates retain their precision and Russian wording", () => {
+  assert.equal(releaseDate(work("astro", { published: new Date("2026-12-04T00:00:00Z") })), "2026-12-04");
+  for (const [created, expected] of [
+    [2026, "2026 год"],
+    ["2026", "2026 год"],
+    ["2026-10", "Октябрь 2026 года"],
+    ["2026-12-04", "4 декабря 2026 года"],
+    ["2000-02-29", "29 февраля 2000 года"],
+  ] as const) {
+    const date = releaseDate(work("entry", { created }));
+    assert.equal(date, String(created));
+    assert.equal(formatDate(date!), expected);
+  }
+  for (const invalid of [null, true, 0, 2026.1, "0000", "2026-00", "2026-13",
+    "2026-1", "2026-01-00", "2026-04-31", "1900-02-29", "2025-02-29",
+    "2026-12-04T00:00:00Z", "2026-12-04+05:00"]) {
+    for (const key of ["created", "published", "updated"])
+      assert.throws(() => work("entry", { [key]: invalid }));
+  }
+});
+
+test("partial dates sort by known parts, with stable ties and undated entries last", () => {
+  const entries = [
+    work("day", { published: "2026-10-01", created: "2016" }),
+    work("year", { created: 2026 }),
+    work("month-b", { created: "2026-10", dateOrder: 2 }),
+    work("month-a", { created: "2026-10", dateOrder: 1 }),
+    work("earlier", { published: "2025-12-31" }),
+    work("none", { updated: "2024" }),
+  ];
+  assert.deepEqual(chronological(entries).map(w => w.id),
+    ["earlier", "year", "month-a", "month-b", "day", "none"]);
+  assert.deepEqual(chronological(entries, true).map(w => w.id),
+    ["day", "month-a", "month-b", "year", "earlier", "none"]);
+  assert.deepEqual([...timeline(entries)].map(([year, group]) => [year, group.length]),
+    [["2025", 1], ["2026", 4], ["Без даты", 1]]);
 });

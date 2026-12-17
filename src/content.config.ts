@@ -8,6 +8,8 @@ export const collections = {
       base: "./src/works",
       generateId: ({ entry }) => entry.replace(/(?:\/index)?\.md$/, ""),
     }),
+    // Keep this file in sync with model migrations so Astro invalidates old
+    // collection entries. Calendar dates are now ISO strings, not Date objects.
     schema,
   }),
 };

@@ -419,8 +419,10 @@ nav a:hover {
 }
 .planet.outside .planet-art,
 :root[data-motion="off"] .planet-art,
+.star.filtered .rays,
 #map.outside,
 #map.outside *,
+.sky-preview.outside *,
 html.paused *,
 html.paused body:before,
 html.paused body:after {

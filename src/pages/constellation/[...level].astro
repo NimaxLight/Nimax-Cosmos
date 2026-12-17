@@ -18,7 +18,8 @@ const title = owner?.data.starLabel ?? owner?.data.title ?? "Созвездие"
 const back = all.find((w) => w.id === owner?.data.parent);
 ---
 
-<Layout title={owner ? "Созвездие · " + title : title}>
+<Layout title={owner ? "Созвездие · " + title : title}
+  description={owner?.data.summary ?? "Интерактивная карта Nimax Cosmos. Исследуйте связи между проектами, исследованиями и музыкальными произведениями."}>
   <div class="heading map-heading">
     <a
       class="eyebrow map-back"

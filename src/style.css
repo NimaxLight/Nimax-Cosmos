@@ -160,7 +160,7 @@ button,
   font-weight: 650;
   line-height: 1.5;
 }
-button {
+button:where(:not(.btn)) {
   padding: 0;
   width: 44px;
   height: 44px;
@@ -331,6 +331,8 @@ small {
   overflow: hidden;
 }
 .card {
+  display: flex;
+  flex-direction: column;
   transition:
     transform var(--ease),
     border-color var(--ease);
@@ -396,7 +398,30 @@ small {
   backdrop-filter: blur(8px);
 }
 .copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 21px;
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: auto;
+}
+.card-meta:has(small) {
+  padding-top: 14px;
+}
+.card-meta small {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 3px 10px;
+  line-height: 1.4;
+  background: var(--veil);
+}
+.card-meta .card-status {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 h3 {
   font-size: var(--card-title);
@@ -541,9 +566,6 @@ footer.wrap {
     transition: none !important;
     animation: none !important;
   }
-}
-.card {
-  display: block;
 }
 .panel {
   padding: var(--gap);

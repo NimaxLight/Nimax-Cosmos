@@ -2,6 +2,7 @@
 title: Diagnostic Assistant — интерактивная диагностика Битрикс24
 summary: Проектирование диагностического инструмента и управление разработкой программного обеспечения с использованием ИИ.
 type: case-study
+created: 2026-11-26
 categories: [professional, software]
 tags: [Битрикс24, диагностика, JavaScript, Node.js, ИИ, тестирование]
 status: completed

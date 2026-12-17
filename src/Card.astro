@@ -5,10 +5,12 @@ import Icon from "./Icon.astro";
 import { url } from "./data";
 interface Props {
   item: Work;
+  priority?: boolean;
 }
 const {
   item: { id, data: d },
 } = Astro.props;
+const loading = Astro.props.priority ? "eager" : "lazy";
 const date = releaseDate(Astro.props.item);
 const seed = Array.from(id).reduce(
   (a, c) => (a * 31 + c.charCodeAt(0)) >>> 0,
@@ -37,9 +39,9 @@ const seed = Array.from(id).reduce(
   >
     {d.cover ? (
       <>
-        <img class="art-image" src={url(d.coverBackground ?? d.cover)} alt="" decoding="async" />
+        <img class="art-image" src={url(d.coverBackground ?? d.cover)} alt="" loading={loading} decoding="async" />
         {d.coverMode === "album" && (
-          <img class="art-album" src={url(d.cover)} alt="" decoding="async" />
+          <img class="art-album" src={url(d.cover)} alt="" loading={loading} decoding="async" />
         )}
       </>
     ) : (
@@ -68,12 +70,10 @@ const seed = Array.from(id).reduce(
       <Icon name="up" />
     </h3>
     {d.summary && <p>{d.summary}</p>}
-    {date && (
-      <small>
-        <time datetime={date.toISOString()}>{formatDate(date)}</time>
-      </small>
-    )}
-    <slot />
-    {d.status && <small>{statuses[d.status]}</small>}
+    <div class="card-meta">
+      {date && <small><time datetime={date}>{formatDate(date)}</time></small>}
+      <slot />
+      {d.status && <small class="card-status">{statuses[d.status]}</small>}
+    </div>
   </div>
 </a>

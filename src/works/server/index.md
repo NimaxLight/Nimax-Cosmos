@@ -2,6 +2,7 @@
 title: NI Server
 summary: Домашняя серверная инфраструктура на Arch Linux для размещения сервисов, мониторинга и технологических экспериментов.
 type: project
+created: 2026-11-23
 categories: [infra, architecture]
 tags: [Linux, сервер, мониторинг, инфраструктура]
 status: active

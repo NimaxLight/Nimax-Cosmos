@@ -1,6 +1,7 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
+import { renderMedia } from "../src/media/markdown.ts";
 import { base } from "../address.mjs";
 const root = new URL(base, process.env.PREVIEW_URL || "http://localhost:4322")
   .href;
@@ -89,6 +90,7 @@ try {
         if (route === "") {
           assert.equal(await $("html.welcome").count(), 1);
           await page.waitForSelector("html:not(.welcome)");
+          assert.equal(await $(".card img[loading=lazy]").count(), 0);
           await page.reload();
           assert.equal(await $("html.welcome").count(), 0);
           await page.evaluate(() => document.fonts.ready);
@@ -138,13 +140,25 @@ try {
           assert.equal(await $(".card:visible").count(), 1);
           await $("[name=categories]").selectOption("music");
           assert.ok(await $("#empty").isVisible());
+          assert.ok(await $("#empty button").evaluate(button =>
+            button.scrollWidth <= button.clientWidth && button.scrollHeight <= button.clientHeight
+          ), "Reset label must fit inside the button");
           await $("#empty button").click();
+          assert.ok(await $("input").evaluate(input => input === document.activeElement));
+          assert.equal(await $(".card:visible").count(), await $(".card").count());
           await $("[name=type]").selectOption("creative-work");
           const musicCount = await $(".card[data-type=creative-work]").count();
           assert.ok(musicCount >= 2);
           assert.equal(await $(".card:visible").count(), musicCount);
           await $("[name=sort]").selectOption("2");
           assert.equal(await $(".card:visible").count(), musicCount);
+          const tracks = ["ghosts-of-the-past", "the-illusion-of-the-past", "time-to-forget", "backward-time"];
+          for (const order of ["1", "2"]) {
+            await $("[name=sort]").selectOption(order);
+            const ids = await $(".card:visible").evaluateAll(cards =>
+              cards.map(card => card.pathname.split("/").at(-2)));
+            assert.deepEqual(ids.filter(id => tracks.includes(id)), tracks);
+          }
           await $("[name=status]").selectOption("archived");
           assert.ok(await $("#empty").isVisible());
         }
@@ -163,6 +177,7 @@ try {
       await settled();
       await page.evaluate(() => document.fonts.ready);
       assert.deepEqual(await page.evaluate(musicOverlaps), []);
+      assert.ok((await $('link[rel="canonical"]').getAttribute("href")).endsWith("/constellation/music-path/"));
       await $(".map-back").click();
       await waitForPage(root+"constellation/");
       await settled();
@@ -175,6 +190,15 @@ try {
       await $(".map-list").click();
       await waitForPage(root+"works/music-path/");
       assert.ok(await $(".chronicle a[href$='/lesson/']").isVisible());
+      const archive = await $(".chronicle a").evaluateAll(links =>
+        links.map(a => a.pathname.split("/").at(-2)));
+      for (const sequence of [
+        ["lunas-future", "happy-birthday-wurdalak", "unsung"],
+        ["through-time", "from-year-to-year", "time-has-passed", "ghosts-of-the-past",
+          "the-illusion-of-the-past", "time-to-forget", "backward-time"],
+      ]) {
+        assert.deepEqual(archive.filter(id => sequence.includes(id)), sequence);
+      }
       await page.goto(root+"constellation/");
       await $("[data-id=translate]").press("Enter");
       assert.ok(await $("#info-translate").isVisible());
@@ -244,6 +268,23 @@ try {
       );
       await $("#theme").click();
       assert.equal(await $("html").getAttribute("data-theme"), colorScheme);
+      // Exercise a separate gallery without publishing a test article.
+      const article = root + "works/optimum/";
+      const gallery = renderMedia(
+        "gallery:\n  - {src: optimum.svg, alt: A}\n  - {src: translate.svg, alt: B}",
+      );
+      await page.route(article, async route => {
+        const response = await route.fetch();
+        const body = (await response.text()).replace("</article>", gallery + "</article>");
+        await route.fulfill({ response, body });
+      });
+      await page.goto(article);
+      await $(".gallery a").first().click();
+      await page.keyboard.press("ArrowRight");
+      assert.equal(await $(".viewer img").getAttribute("alt"), "B");
+      await page.keyboard.press("ArrowRight");
+      assert.equal(await $(".viewer img").getAttribute("alt"), "A");
+      await page.keyboard.press("Escape");
       await page.close();
       console.log(width, colorScheme, "OK");
     }

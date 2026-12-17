@@ -8,6 +8,8 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      BASE_PATH: /${{ github.event.repository.name }}/
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}

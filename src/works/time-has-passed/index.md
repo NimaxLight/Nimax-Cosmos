@@ -10,6 +10,7 @@ related:
 summary: "Концептуальный EP о прошлом, ностальгии и двух возможных путях — отпустить прошлое или остаться в нём."
 tags: ["EP", "авторские композиции", "ностальгия"]
 published: 2017-06-26
+dateOrder: 1
 cover: media/music/time-has-passed.webp
 coverMode: album
 links:

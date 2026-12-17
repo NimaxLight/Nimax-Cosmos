@@ -2,6 +2,8 @@
 title: Optimum Search
 summary: Самостоятельно размещаемый метапоиск на основе SearXNG с персонализированным интерфейсом.
 type: project
+created: 2026-11-24
+updated: 2026-12-05
 categories: [software, infra]
 tags: [SearXNG, поиск, self-hosted, интерфейс]
 status: active
