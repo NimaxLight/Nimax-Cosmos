@@ -1,0 +1,147 @@
+---
+import { graph, levelItems, levels, types, type Work } from "./model";
+interface Props {
+  all: Work[];
+  level?: string;
+  preview?: boolean;
+}
+const { all, level, preview = false } = Astro.props;
+const items = levelItems(all, level);
+const parents = levels(all);
+const { nodes, edges } = graph(all, level);
+function labelLines(title: string) {
+  if (items.length <= 16) return [title];
+  const lines: string[] = [];
+  for (const word of title.split(" ")) {
+    if (!lines.length || lines.at(-1)!.length + word.length > 16)
+      lines.push(word);
+    else lines[lines.length - 1] += " " + word;
+  }
+  return lines;
+}
+---
+
+<svg
+  id={preview ? undefined : "map"}
+  aria-hidden={preview ? "true" : undefined}
+  data-level={level ?? ""}
+  class:list={[{ "sky-preview": preview, dense: items.length > 16 }]}
+  viewBox="0 0 1000 550"
+  tabindex={preview ? undefined : "0"}
+  aria-label={
+    preview
+      ? undefined
+      : "Карта материалов. Стрелки перемещают карту, плюс и минус меняют масштаб."
+  }
+>
+  <defs>
+    <radialGradient id="pearl">
+      <stop stop-color="white" />
+      <stop offset=".18" stop-color="white" stop-opacity=".85" />
+      <stop offset=".55" stop-color="#f8eeff" stop-opacity=".28" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </radialGradient>
+    <path id="ray" d="M0 -32 Q1 -2 27 0 Q1 2 0 32 Q-1 2 -27 0 Q-1 -2 0 -32" />
+  </defs>
+  <g id={preview ? undefined : "flight"}>
+    <g id={preview ? undefined : "space"}>
+      {edges.map(({ from, to }) => (
+        <g class="edge">
+          <line
+            pathLength="1"
+            data-from={from.id}
+            data-to={to.id}
+            x1={from.x}
+            y1={from.y}
+            x2={to.x}
+            y2={to.y}
+          />
+          <line
+            class="pulse"
+            pathLength="1"
+            data-from={from.id}
+            data-to={to.id}
+            x1={from.x}
+            x2={to.x}
+            y1={from.y}
+            y2={to.y}
+          />
+        </g>
+      ))}
+      {nodes.map(({ id, x, y }, i) => (
+        <g
+          class="star"
+          style={`--order:${i % 10};--size:${items[i].data.featured ? 1.09 : 0.78 + (i % 3) * 0.07}`}
+          tabindex={preview ? undefined : "0"}
+          role={preview ? undefined : "button"}
+          aria-label={
+            preview
+              ? undefined
+              : items[i].data.title +
+                ", " +
+                types[items[i].data.type] +
+                (parents.includes(id) ? ", вложенное созвездие" : "")
+          }
+          data-id={preview ? undefined : id}
+
+          data-mobile={items[i].data.mobilePosition?.join(",")}
+          data-x={x}
+          data-y={y}
+          data-kind={items[i].data.type}
+          transform={"translate(" + x + " " + y + ")"}
+        >
+          {parents.includes(id) && (
+            <circle
+              r="32"
+              fill="none"
+              stroke="currentColor"
+              stroke-dasharray="2 6"
+              stroke-width="1.8"
+            />
+          )}
+          <circle r="34" fill="transparent" />
+          <g class="flare">
+            <circle class="aura" r="52" fill="url(#pearl)" />
+            <circle class="halo" r="28" />
+            <ellipse class="track" rx="38" ry="17" transform="rotate(-32)" />
+            <g class="rays">
+              <use href="#ray" />
+              {items[i].data.type === "creative-work" ? (
+                <use href="#ray" transform="rotate(45) scale(.66)" />
+              ) : items[i].data.type === "research" ? (
+                <circle r="14" fill="none" stroke="currentColor" />
+              ) : items[i].data.type === "article" ? (
+                <rect
+                  x="-12"
+                  y="-12"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                />
+              ) : items[i].data.type === "case-study" ? (
+                <use href="#ray" transform="rotate(30) scale(.8)" />
+              ) : null}
+            </g>
+            <circle class="core" r="6" />
+          </g>
+          {!preview && (
+            <text
+              y={items.length > 16 ? "39" : "49"}
+              text-anchor="middle"
+              style={items.length > 16 ? "font-size:17px" : undefined}
+            >
+              {labelLines(
+                items[i].data.starLabel ?? items[i].data.title.split(" — ")[0],
+              ).map((line, j) => (
+                <tspan x="0" dy={j ? "1.05em" : "0"}>
+                  {line}
+                </tspan>
+              ))}
+            </text>
+          )}
+        </g>
+      ))}
+    </g>
+  </g>
+</svg>

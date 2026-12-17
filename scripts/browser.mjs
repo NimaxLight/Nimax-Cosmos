@@ -98,6 +98,19 @@ try {
             ".jpg",
           quality: 90,
         });
+        if (route === "about/") {
+          const toc = $(".about-sidebar");
+          await toc.locator('a[href="#ai"]').click();
+          await page.waitForFunction(() => {
+            const chapter = document.querySelector("#ai");
+            return Math.abs(chapter.getBoundingClientRect().top -
+              parseFloat(getComputedStyle(chapter).scrollMarginTop)) < 2;
+          });
+          const active = toc.locator('a[aria-current="location"]');
+          assert.equal(await active.getAttribute("href"), "#ai");
+          await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+          await toc.locator('a[href="#cosmos"][aria-current="location"]').waitFor();
+        }
         if (route === "works/optimum/") {
           const images = $(".media:not(.gallery) [data-view-image]");
           const first = images.first();

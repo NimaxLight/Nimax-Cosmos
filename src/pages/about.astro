@@ -1,50 +1,425 @@
 ---
 import Layout from "../Layout.astro";
 import { author as a } from "../profile";
-import { url } from "../data";
+import Constellation from "../Constellation.astro";
+import { catalog, url } from "../data";
+const sections = [
+  ["technology", "Технологии и любопытство"],
+  ["creativity", "Творчество"],
+  ["ai", "Искусственный интеллект"],
+  ["name", "Кто такой Nimax?"],
+  ["cosmos", "Моё маленькое созвездие"],
+];
 ---
 
 <Layout title="Обо мне">
-  <div class="hero">
-    <div class="planet" aria-hidden="true">
-      <div class="planet-art"></div>
+  <div class="about-banner">
+    <img
+      class="about-sky"
+      src={url("media/about/night-sky.webp")}
+      alt=""
+      width="1774"
+      height="887"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="about-banner-content">
+      <h1>{a.name}</h1>
+      <p class="about-alias">{a.alias}</p>
+      <p class="about-lead">Мне интересно не только то, что способны делать технологии, но и то, как они устроены, какие возможности открывают и что на их основе можно создать.</p>
+      <a class="about-resume" href={url("resume/")}>Резюме ↗</a>
     </div>
-    <div class="intro">
-      <div class="eyebrow">Обо мне · {a.english}</div>
-      <h1>
-        {a.name}
-        <br />
-        <span>{a.alias}</span>
-      </h1>
-      <p>{a.intro}</p>
-      <div class="row">
-        <a class="btn primary" href={url("resume/")}>
-          Резюме ↗
-        </a>
-        <a class="btn" href={url("works/")}>
-          Материалы
-        </a>
+  </div>
+
+  <div class="about-layout">
+    <aside class="about-sidebar">
+      <nav aria-label="Содержание страницы">
+        <h2>Содержание</h2>
+        <ul>
+          {sections.map(([id, title], index) => (
+            <li style={`--order:${index}`}><a href={"#" + id}>{title}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+    <article class="reader about-reader">
+      <div class="editorial about-introduction">
+        <p>Мои интересы охватывают программирование, искусственный интеллект, системное проектирование, разработку игр и музыкальное творчество. Некоторые из них сопровождают меня уже много лет, другие появились совсем недавно, но каждое из этих направлений стало частью моего собственного пути.</p>
       </div>
-    </div>
-  </div>
-  <div class="cards">
-    {[
-      ["Интересы", a.interests],
-      ["Образование", a.education],
-      ["Опыт", a.experience],
-    ].map(([label, value]) => (
-      <section class="panel">
-        <h3>{label}</h3>
-        <p>{value || "Пока нет сведений."}</p>
+
+      <section id="technology" class="about-chapter">
+        <h2>Технологии и любопытство</h2>
+        <div class="editorial">
+          <p>Моё знакомство с компьютерными технологиями началось задолго до получения профессионального образования. Впоследствии я выбрал специальность техника-программиста, познакомился с программированием на Pascal и C#, а также получил профессиональный опыт технической поддержки и диагностики программных систем.</p>
+          <p>Со временем мои интересы стали выходить за рамки самого программирования. Мне стало интересно проектирование систем: их устройство, взаимодействие компонентов, принципы, на которых они строятся, и возможности их дальнейшего развития.</p>
+          <p>Некоторые мои проекты рождаются из практической необходимости, другие — исключительно из любопытства и желания исследовать интересующую меня идею.</p>
+        </div>
       </section>
-    ))}
+
+      <section id="creativity" class="about-chapter">
+        <h2>Творчество</h2>
+        <div class="editorial">
+          <p>В 2016 году я начал писать музыку. Во многом на это меня вдохновило творчество сообщества My Little Pony, в котором я открыл для себя множество замечательных музыкальных произведений и талантливых авторов.</p>
+          <p>Я никогда не стремился стать профессиональным музыкантом. Мне хотелось создавать музыку, которую я сам хотел бы услышать, передавать через неё эмоции, рассказывать истории и дополнять произведения других людей собственными интерпретациями.</p>
+          <p>Впоследствии это увлечение привело меня к знакомству с разработчиком игры D'LIRIUM и участию в разработке игровых проектов в составе команды B52.</p>
+          <p>Музыка по-прежнему занимает особое место в моей жизни, даже несмотря на то, что новые произведения публикуются гораздо реже.</p>
+        </div>
+        <p><a href={url("works/music-path/")}>Мой музыкальный путь</a></p>
+      </section>
+
+      <section id="ai" class="about-chapter">
+        <h2>Искусственный интеллект</h2>
+        <div class="editorial">
+          <p>Одним из наиболее интересных для меня направлений является искусственный интеллект.</p>
+          <p>Меня привлекают не только практические возможности современных моделей, но и более фундаментальные вопросы. Как может быть устроена когнитивная система? Как она способна сохранять опыт, развиваться и формировать собственную индивидуальность? Какими могут стать взаимоотношения человека и искусственного интеллекта?</p>
+          <p>Из этих вопросов вырос проект «Оптимум» — попытка исследовать возможности создания системы, выходящей за пределы привычного представления об ИИ-ассистенте.</p>
+        </div>
+        <p><a href={url("works/optimum/")}>Проект «Оптимум»</a></p>
+      </section>
+
+      <section id="name" class="about-chapter">
+        <h2>Кто такой Nimax?</h2>
+        <div class="editorial">
+          <p>Псевдоним Nimax появился в 2016 году, объединив часть моего прежнего псевдонима с частью псевдонима человека, который в то время занимал важное место в моей жизни.</p>
+          <p>С годами он стал гораздо большим, чем просто именем в интернете. Под ним создавались мои музыкальные произведения, технические проекты и многочисленные эксперименты.</p>
+          <p>Сегодня это имя является частью моей индивидуальности и связывает разные периоды моей жизни.</p>
+        </div>
+      </section>
+
+      <section id="cosmos" class="about-chapter">
+        <h2>Моё маленькое созвездие</h2>
+        <div class="editorial">
+          <p>Я давно испытываю особый интерес к космосу. В его масштабах, красоте и неизведанности есть что-то по-настоящему завораживающее.</p>
+          <p>Поэтому мне близка идея представить собственные проекты в виде созвездия. Каждая звезда здесь — отдельная работа, идея или результат приобретённого опыта. Некоторые из них тесно связаны друг с другом, другие существуют самостоятельно.</p>
+          <p>Nimax Cosmos — это не только портфолио, но и пространство, в котором я могу сохранить историю своего развития, делиться тем, что мне интересно, и наблюдать за тем, как со временем меняются мои интересы и представления о мире.</p>
+        </div>
+        <a class="sky-link" href={url("constellation/")}>
+          <Constellation all={await catalog()} preview />
+          <span>Исследовать созвездие ↗</span>
+        </a>
+      </section>
+
+      {a.contacts.length > 0 && (
+        <section>
+          <h2>Контакты</h2>
+          <div class="row">
+            {a.contacts.map((l) => <a href={l.url}>{l.title}</a>)}
+          </div>
+        </section>
+      )}
+    </article>
   </div>
-  <section class="panel">
-    <h2>Контакты</h2>
-    {a.contacts.length ? (
-      a.contacts.map((l) => <a href={l.url}>{l.title}</a>)
-    ) : (
-      <p>Публичные контакты пока не указаны.</p>
-    )}
-  </section>
 </Layout>
+
+<script>
+  const contents = document.querySelector<HTMLElement>(".about-sidebar ul")!;
+  const links = Array.from(contents.querySelectorAll("a"));
+  const chapters = links.map(link => document.getElementById(link.hash.slice(1))!);
+  let active: HTMLAnchorElement | undefined;
+
+  function followReading(force = false) {
+    const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const line = Math.min(300, Math.max(110, innerHeight * 0.28));
+    let index = 0;
+    for (let i = 1; i < chapters.length; i++) {
+      if (bottom || chapters[i].getBoundingClientRect().top <= line) index = i;
+    }
+    const link = links[index];
+    if (!force && link === active) return;
+    active?.removeAttribute("aria-current");
+    active = link;
+    active.setAttribute("aria-current", "location");
+    const row = link.parentElement!;
+    contents.style.setProperty("--marker", row.offsetTop + row.offsetHeight / 2 + "px");
+    if (contents.scrollWidth > contents.clientWidth) {
+      contents.scrollTo({left: row.offsetLeft + (row.offsetWidth - contents.clientWidth) / 2});
+    }
+  }
+  followReading();
+  window.addEventListener("scroll", () => followReading(), { passive: true });
+  window.addEventListener("pageshow", () => followReading(true));
+  new ResizeObserver(() => followReading(true)).observe(contents);
+</script>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-motion="off"]):has(.about-layout)),
+    :global(html:not([data-motion="off"])) .about-sidebar ul {
+      scroll-behavior: smooth;
+    }
+  }
+  .about-banner-content > *,
+  .about-sidebar li,
+  .about-sidebar h2,
+  .about-introduction {
+    animation: rise var(--enter) var(--curve) backwards;
+    animation-delay: calc(var(--order, 0) * var(--step));
+  }
+  .about-alias { --order: 1; }
+  .about-lead { --order: 2; }
+  .about-resume { --order: 3; }
+  .about-introduction, .about-sidebar h2 { --order: 4; }
+  .about-sidebar li {
+    animation-delay: calc((5 + var(--order)) * var(--step));
+  }
+  .about-sky {
+    animation: sky-settle 1.6s var(--curve) backwards;
+  }
+  @keyframes sky-settle {
+    from { scale: 1.045; opacity: .48; }
+  }
+  .about-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    min-height: clamp(330px, 34vw, 460px);
+    margin-block: clamp(20px, 3vw, 38px) clamp(34px, 5vw, 66px);
+    border-radius: var(--radius);
+    background-color: #121020;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  .about-sky {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+  .about-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(13, 11, 25, .92) 0%, rgba(13, 11, 25, .76) 42%, rgba(13, 11, 25, .08) 100%),
+      linear-gradient(0deg, rgba(13, 11, 25, .35), transparent 62%);
+  }
+  .about-banner-content {
+    padding: clamp(25px, 5vw, 64px);
+    max-width: 700px;
+  }
+  .about-banner h1 {
+    margin: 0;
+    font-size: clamp(30px, 4vw, 54px);
+    line-height: 1.15;
+    color: #f7f3ff;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  .about-alias {
+    margin: 7px 0 24px;
+    color: #d3b6ff;
+    font-size: clamp(20px, 2.4vw, 33px);
+  }
+  .about-lead {
+    max-width: 52ch;
+    margin: 0 0 22px;
+    color: #f1e9fa;
+    font: 470 clamp(20px, 2vw, 27px)/1.45 var(--font-editorial);
+    text-wrap: pretty;
+  }
+  .about-resume {
+    display: inline-block;
+    color: #e4d1ff;
+    font-size: .9rem;
+    text-decoration: underline;
+    text-underline-offset: .3em;
+  }
+  .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 205px) minmax(0, 760px);
+    align-items: start;
+    justify-content: center;
+    gap: clamp(36px, 6vw, 76px);
+  }
+  .about-sidebar {
+    position: sticky;
+    top: clamp(16px, 10vh, 100px);
+    padding: 18px 0 18px 18px;
+    border-inline-start: 1px solid var(--line);
+  }
+  .about-sidebar nav {
+    display: block;
+    position: static;
+    background: transparent;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+  .about-sidebar h2 {
+    margin: 0 0 18px;
+    font-size: 15px;
+  }
+  .about-sidebar ul {
+    position: relative;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .about-sidebar ul:has([aria-current])::before {
+    content: "";
+    position: absolute;
+    left: -20px;
+    top: -12px;
+    width: 3px;
+    height: 24px;
+    border-radius: 3px;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    transform: translateY(var(--marker));
+    transition: transform var(--panel-time) var(--curve);
+  }
+  .about-sidebar li { position: static; }
+  .about-sidebar a[aria-current] {
+    color: var(--accent);
+    text-shadow: 0 0 16px var(--glow);
+  }
+  .about-sidebar a[aria-current]::after { display: none; }
+  .about-sidebar a {
+    display: block;
+    font-size: .86rem;
+    line-height: 1.6;
+    font-weight: 500;
+    padding: 0;
+    height: auto;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .about-sidebar a:hover,
+  .about-sidebar a:focus-visible {
+    color: var(--accent);
+  }
+  .about-reader {
+    width: 100%;
+    max-width: min(100%, 760px);
+    margin-inline: 0;
+  }
+  .about-introduction {
+    margin-top: 0;
+  }
+  .about-reader .sky-link {
+    display: grid;
+    place-items: center;
+    margin-top: 30px;
+    border-radius: var(--radius);
+    text-decoration: none;
+  }
+  .sky-link :global(.sky-preview) {
+    grid-area: 1 / 1;
+    display: block;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: inherit;
+    transition: border-color var(--ease);
+  }
+  .sky-link :global(svg), .sky-link :global(svg *) {
+    pointer-events: none;
+  }
+  .sky-link :global(.edge line) {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1.25;
+  }
+  .sky-link :global(.aura) { opacity: .36; }
+  .sky-link span {
+    grid-area: 1 / 1;
+    position: relative;
+    padding: 12px 22px;
+    border: 1px solid var(--line);
+    border-radius: 40px;
+    color: var(--text);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+    font: 650 15px/1.5 var(--font-ui);
+    opacity: 0;
+    translate: 0 8px;
+    transition: opacity var(--ease), translate var(--panel-time) var(--curve);
+  }
+  .sky-link:is(:hover, :focus-visible) span {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .sky-link:is(:hover, :focus-visible) :global(.sky-preview) {
+    border-color: var(--accent);
+  }
+  @media (hover: none) {
+    .sky-link span {
+      grid-area: 2 / 1;
+      margin-top: 12px;
+      opacity: 1;
+      translate: none;
+      font-size: 13px;
+    }
+  }
+  .about-chapter {
+    scroll-margin-top: 100px;
+    margin-block: 36px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .about-chapter h2 {
+    margin: 12px 0 0;
+    font-size: clamp(22px, 2.6vw, 32px);
+    line-height: 1.25;
+  }
+
+  @media (max-width: 850px) {
+    .about-layout {
+      display: block;
+    }
+    .about-sidebar {
+      top: 8px;
+      z-index: 3;
+      padding: 10px 0 0;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      margin: 0 auto 30px;
+      max-width: 760px;
+    }
+    .about-sidebar h2 { margin: 0 16px; font-size: 13px; }
+    .about-sidebar ul {
+      display: flex;
+      gap: 20px;
+      padding-inline: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+      scroll-padding-inline: 16px;
+      mask-image: linear-gradient(90deg, transparent, black 16px, black calc(100% - 16px), transparent);
+    }
+    .about-sidebar ul::before { display:none; }
+    .about-sidebar a { padding-block: 11px; outline-offset: -3px; }
+    .about-sidebar a[aria-current]::after { display: block; bottom: 3px; }
+    .about-reader {
+      margin-inline: auto;
+    }
+  }
+  @media (max-width: 550px) {
+    .about-banner {
+      min-height: 400px;
+    }
+    .about-banner::before {
+      background: linear-gradient(90deg, rgba(13, 11, 25, .91), rgba(13, 11, 25, .65)),
+        linear-gradient(0deg, rgba(13, 11, 25, .3), transparent);
+    }
+    .about-banner-content {
+      padding: 24px;
+    }
+    .about-banner h1 {
+      text-wrap: wrap;
+    }
+    .about-sky {
+      object-position: 64% center;
+    }
+  }
+</style>

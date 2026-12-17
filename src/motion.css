@@ -196,7 +196,7 @@ nav a:hover {
 .atlas aside > div {
   animation-duration: var(--panel-time);
 }
-#map {
+:is(#map, .sky-preview) {
   --sky-strength: 0.49;
   --sky-base: #1c1934;
   --sky-veil: color-mix(
@@ -214,7 +214,7 @@ nav a:hover {
     var(--shadow);
   isolation: isolate;
 }
-[data-theme="light"] #map {
+[data-theme="light"] :is(#map, .sky-preview) {
   --sky-strength: 0.52;
   --sky-base: #f5eef6;
   background:
