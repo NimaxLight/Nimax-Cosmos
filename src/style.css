@@ -55,12 +55,11 @@ body:before {
   inset: 0 0 auto;
   height: 850px;
   z-index: -1;
-  background: url("./stars.svg");
+  background: var(--stars) repeat-x;
   opacity: 0.58;
-  mask-image: linear-gradient(black, transparent);
 }
 [data-theme="light"] body:before {
-  filter: invert(1);
+  background-image: var(--stars-light);
   opacity: 0.28;
 }
 .wrap {
@@ -72,7 +71,6 @@ header {
   z-index: 5;
   border-bottom: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 72%, transparent);
-  backdrop-filter: blur(16px);
 }
 .bar,
 .brand,
@@ -230,12 +228,12 @@ main:has(.hero) {
 .planet-art {
   position: absolute;
   inset: 0;
-  background: url("./orbit.webp") center/cover;
-  mask-image: radial-gradient(ellipse closest-side, #000 61%, transparent 100%);
+  background: var(--orbit) center/cover;
+}
+[data-theme="light"] .planet-art {
+  background-image: var(--orbit-light);
 }
 [data-theme="light"] .planet {
-  filter: invert(1) hue-rotate(174deg) saturate(0.72);
-  mix-blend-mode: multiply;
   opacity: 0.88;
 }
 .eyebrow {
@@ -354,6 +352,8 @@ small {
   object-fit: contain;
   position: absolute;
   object-position: var(--cover-position);
+}
+.art[data-blur] .art-image {
   filter: blur(var(--cover-blur));
 }
 .art:is([data-mode="cover"], [data-mode="album"]) .art-image {
@@ -393,9 +393,8 @@ small {
   left: 16px;
   top: 15px;
   color: white;
-  background: #17132ebd;
+  background: #17132ed9;
   border-color: #ffffff30;
-  backdrop-filter: blur(8px);
 }
 .copy {
   display: flex;

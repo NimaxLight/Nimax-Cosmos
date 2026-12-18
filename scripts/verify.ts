@@ -3,9 +3,15 @@ import assert from "node:assert/strict";
 import { levels, mapPath } from "../src/model.ts";
 import { items } from "./check.ts";
 import { base, site } from "../address.mjs";
+import sharp from "sharp";
 const read = (file: string) => readFileSync("dist/" + file, "utf8");
 const prefix = base.replace(/\/$/, "") + "/";
 const sitemap = read("sitemap-0.xml");
+for (const name of ["stars", "stars-light", "orbit", "orbit-light"]) {
+  const file = "dist/graphics/" + name + ".webp";
+  const { channels } = await sharp(file).stats();
+  assert.ok(channels[3]?.max > 0 && channels[0].max > 0, name);
+}
 assert.ok(!existsSync("dist/demo/media/index.html"));
 assert.ok(!sitemap.includes(prefix + "demo/media/"));
 const maps = [undefined, ...levels(items)];

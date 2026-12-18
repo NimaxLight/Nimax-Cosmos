@@ -12,6 +12,9 @@ const {
 } = Astro.props;
 const loading = Astro.props.priority ? "eager" : "lazy";
 const date = releaseDate(Astro.props.item);
+const album = d.coverMode === "album";
+const blur = d.coverBlur ?? (album ? 16 : 0);
+const background = album && blur ? "backgrounds/" + id + ".webp" : d.coverBackground ?? d.cover;
 const seed = Array.from(id).reduce(
   (a, c) => (a * 31 + c.charCodeAt(0)) >>> 0,
   0,
@@ -28,18 +31,18 @@ const seed = Array.from(id).reduce(
 >
   <div
     class="art"
+    data-blur={!album && blur > 0 ? "" : undefined}
     data-mode={d.cover && d.coverMode}
     style={
       d.cover && {
-        "--cover-blur":
-          (d.coverBlur ?? (d.coverMode === "album" ? 16 : 0)) + "px",
+        "--cover-blur": blur + "px",
         "--cover-position": d.coverPosition,
       }
     }
   >
-    {d.cover ? (
+    {d.cover && background ? (
       <>
-        <img class="art-image" src={url(d.coverBackground ?? d.cover)} alt="" loading={loading} decoding="async" />
+        <img class="art-image" src={url(background)} alt="" loading={loading} decoding="async" />
         {d.coverMode === "album" && (
           <img class="art-album" src={url(d.cover)} alt="" loading={loading} decoding="async" />
         )}

@@ -12,9 +12,6 @@
   --curve: cubic-bezier(0.2, 0.72, 0.26, 1);
   --ease: var(--micro) var(--curve);
 }
-@view-transition {
-  navigation: auto;
-}
 ::view-transition-group(*) {
   animation-duration: var(--page);
   animation-timing-function: var(--curve);
@@ -26,12 +23,28 @@ nav a[aria-current]:after {
   animation-duration: var(--theme-time);
 }
 
-#motion {
+.render-settings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.render-settings label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.render-settings :is(button, select) {
   width: auto;
   height: auto;
   padding: 6px 12px;
   font-size: 13px;
   border-radius: 20px;
+}
+[data-graphics="lite"] #graphics {
+  color: var(--accent);
+  border-color: currentColor;
 }
 #motion:empty {
   display: none;
@@ -93,18 +106,6 @@ footer.wrap {
     opacity: 0;
   }
 }
-@supports (animation-timeline: scroll()) {
-  @keyframes parallax {
-    to {
-      transform: translateY(60px);
-    }
-  }
-  html body:after {
-    animation: parallax linear both;
-    animation-timeline: scroll();
-    animation-range: 0 800px;
-  }
-}
 body:before {
   animation: dust var(--drift) ease-in-out infinite alternate;
 }
@@ -117,7 +118,6 @@ body:after {
   background: radial-gradient(ellipse at 42% 38%, var(--glow), transparent 58%);
   opacity: 0.28;
   pointer-events: none;
-  animation: shimmer var(--drift) ease-in-out infinite alternate;
 }
 .planet-art {
   /* Keep the texture slightly off the pixel grid during subpixel motion.
@@ -126,6 +126,26 @@ body:after {
   rotate: 0.08deg;
   will-change: transform;
   animation: drift var(--drift) linear infinite;
+}
+:root[data-graphics="lite"] body::before,
+:root[data-graphics="lite"] .planet-art,
+:root[data-graphics="lite"] .star .rays,
+:root[data-graphics="lite"] .about-sky {
+  animation: none;
+  will-change: auto;
+}
+:root[data-graphics="lite"] .planet-art {
+  rotate: none;
+  scale: none;
+}
+:root[data-graphics="lite"] :is(.card, .panel, .about-banner, #map) {
+  box-shadow: none;
+}
+:root[data-graphics="lite"] :is(.film button span, .viewer) {
+  backdrop-filter: none;
+}
+:root[data-graphics="lite"] .viewer {
+  background-color: color-mix(in srgb, var(--bg) 82%, transparent);
 }
 .intro > *,
 main > h1,
@@ -261,6 +281,9 @@ nav a:hover {
   box-shadow:
     inset 0 0 46px #79579b26,
     var(--shadow);
+}
+#map:not(.outside) #space {
+  will-change: transform;
 }
 #space.returning {
   transition: transform var(--enter) var(--curve);

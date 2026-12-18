@@ -60,10 +60,20 @@ const path = Astro.url.pathname.slice(url().length);
         <meta name="twitter:image:alt" content={imageAlt} />
       </>
     )}
+    <style is:inline id="navigation-effects"></style>
     <script is:inline>
       const root = document.documentElement,
         system = matchMedia("(prefers-color-scheme: light)");
       let choice;
+      const autoKey = "nimax-cosmos:auto-lite";
+      let autoLite = false;
+      function readGraphics() {
+        let mode;
+        try { mode = localStorage.getItem("graphics"); } catch {}
+        root.dataset.graphicsMode = mode === "full" || mode === "lite" ? mode : "auto";
+        try { autoLite = sessionStorage.getItem(autoKey) === "1"; } catch {}
+      }
+      readGraphics();
       try {
         root.dataset.motion = localStorage.getItem("motion") || "on";
         choice = localStorage.getItem("theme");
@@ -91,9 +101,26 @@ const path = Astro.url.pathname.slice(url().length);
           });
         }
       } catch {}
+      function updateGraphics() {
+        const mode = root.dataset.graphicsMode;
+        const lite = mode === "auto" ? autoLite : mode === "lite";
+        root.dataset.graphics = lite ? "lite" : "full";
+        const select = document.querySelector("#graphics");
+        if (select) {
+          select.parentElement.hidden = false;
+          select.value = mode;
+          select.options[0].textContent = mode !== "auto" ? "Авто" :
+            lite ? "Авто · облегчённая" : "Авто · полная";
+        }
+        document.querySelector("#navigation-effects").textContent =
+          lite || root.dataset.motion === "off" || reduced.matches
+            ? "" : "@view-transition { navigation: auto; }";
+      }
+      updateGraphics();
       function changeTheme() {
         if (
           !document.startViewTransition ||
+          root.dataset.graphics === "lite" ||
           reduced.matches ||
           root.dataset.motion === "off"
         )
@@ -107,6 +134,7 @@ const path = Astro.url.pathname.slice(url().length);
       };
       window.addEventListener("pageshow", (e) => {
         if (e.persisted) {
+          readGraphics();
           try {
             choice = localStorage.getItem("theme");
             root.dataset.motion = localStorage.getItem("motion") || "on";
@@ -116,6 +144,7 @@ const path = Astro.url.pathname.slice(url().length);
         }
       });
       function updateMotion() {
+        updateGraphics();
         const motion = document.querySelector("#motion");
         motion.disabled = reduced.matches;
         motion.textContent = reduced.matches
@@ -127,6 +156,24 @@ const path = Astro.url.pathname.slice(url().length);
       document.addEventListener("DOMContentLoaded", () => {
         updateMotion();
         reduced.onchange = updateMotion;
+        document.querySelector("#graphics").onchange = (event) => {
+          const mode = event.target.value;
+          root.dataset.graphicsMode = mode;
+          if (mode === "auto") {
+            autoLite = false;
+            try { sessionStorage.removeItem(autoKey); } catch {}
+          }
+          try { localStorage.setItem("graphics", mode); } catch {}
+          updateGraphics();
+        };
+        document.addEventListener("graphics-slow", () => {
+          if (root.dataset.graphicsMode !== "auto") return;
+          autoLite = true;
+          try {
+            sessionStorage.setItem(autoKey, "1");
+          } catch {}
+          updateGraphics();
+        });
         document.querySelector("#motion").onclick = () => {
           root.dataset.motion = root.dataset.motion === "off" ? "on" : "off";
           try {
@@ -153,7 +200,12 @@ const path = Astro.url.pathname.slice(url().length);
       });
     </script>
   </head>
-  <body>
+  <body style={{
+    "--stars": `url("${url("graphics/stars.webp")}")`,
+    "--stars-light": `url("${url("graphics/stars-light.webp")}")`,
+    "--orbit": `url("${url("graphics/orbit.webp")}")`,
+    "--orbit-light": `url("${url("graphics/orbit-light.webp")}")`,
+  }}>
     <a class="skip" href="#main">
       К содержанию
     </a>
@@ -198,9 +250,19 @@ const path = Astro.url.pathname.slice(url().length);
 
     <footer class="wrap">
       © {author.name} · {author.alias}{" "}
-      <button id="motion" type="button"></button>
+      <div class="render-settings">
+        <label hidden>Графика
+          <select id="graphics">
+            <option value="auto">Авто</option>
+            <option value="full">Полная</option>
+            <option value="lite">Облегчённая</option>
+          </select>
+        </label>
+        <button id="motion" type="button"></button>
+      </div>
     </footer>
     <script>
+      import "./graphics";
       const targets = document.querySelectorAll(
         ".cards .card,main section:not(.hero),[data-reveal],.planet,#map,.sky-preview",
       );

@@ -259,7 +259,22 @@ try {
       await $("#motion").click();
       await page.reload();
       assert.equal(await $("html").getAttribute("data-motion"), "off");
+      assert.equal(await $("#graphics").inputValue(), "auto");
+      await $("#graphics").selectOption("lite");
+      await page.reload();
+      assert.equal(await $("#graphics").inputValue(), "lite");
+      assert.equal(await $("html").getAttribute("data-motion"), "off");
       await $("#motion").click();
+      assert.equal(await $("html").getAttribute("data-motion"), "on");
+      assert.equal(await $("html").getAttribute("data-graphics"), "lite");
+      await $("#plus").click();
+      assert.match(await transform(), /scale\(1\.25\)/);
+      await $("#graphics").selectOption("full");
+      await page.reload();
+      assert.equal(await $("#graphics").inputValue(), "full");
+      assert.equal(await $("html").getAttribute("data-graphics"), "full");
+      await $("#graphics").selectOption("auto");
+      assert.equal(await $("html").getAttribute("data-graphics-mode"), "auto");
       await page.emulateMedia({ reducedMotion: "reduce" });
       await $("#reset").click();
       assert.equal(
